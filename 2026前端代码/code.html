@@ -7,23 +7,45 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   .svc-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border-radius: 16px;
     text-align: center;
     color: #fff;
     transition: transform 0.3s, box-shadow 0.3s;
     text-decoration: none;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: flex-end;
-    padding: 1.5rem 1rem;
+    justify-content: center;
     min-height: 200px;
-    box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 0;
   }
   .svc-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(102,126,234,0.45);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  }
+  .svc-card-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 100%);
+  }
+  .svc-card-bg-default {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  .svc-card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    padding: 1.5rem 1rem;
+    width: 100%;
   }
   .svc-icon {
     width: 48px;
@@ -73,15 +95,24 @@
   }
   function render(list) {
     document.getElementById('serviceGrid').innerHTML = list.map(function (s) {
-      var iconHtml;
-      if (s.icon && String(s.icon).startsWith('data:image')) {
-        iconHtml = '<img src="' + s.icon + '" class="w-full h-full object-contain" style="max-height:48px;">';
+      var hasImage = s.icon && String(s.icon).startsWith('data:image');
+      var bgClass = hasImage ? '' : 'svc-card-bg-default';
+      var bgStyle = hasImage ? ' style="background-image:url(' + s.icon + ')"' : '';
+      var overlayHtml = hasImage ? '<div class="svc-card-overlay"></div>' : '';
+      var contentInner;
+      if (hasImage) {
+        contentInner = '<div class="svc-card-content">' +
+          '<div class="svc-title">' + esc(s.title) + '</div></div>';
       } else {
-        iconHtml = '<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>';
+        contentInner = '<div class="svc-card-content">' +
+          '<div class="svc-icon">' +
+            '<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>' +
+          '</div>' +
+          '<div class="svc-title">' + esc(s.title) + '</div></div>';
       }
-      return '<a href="service-detail.html?id=' + s.id + '" class="svc-card">' +
-        '<div class="svc-icon">' + iconHtml + '</div>' +
-        '<div class="svc-title">' + esc(s.title) + '</div>' +
+      return '<a href="service-detail.html?id=' + s.id + '" class="svc-card ' + bgClass + '"' + bgStyle + '>' +
+        overlayHtml +
+        contentInner +
         '</a>';
     }).join('');
   }

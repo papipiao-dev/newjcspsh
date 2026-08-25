@@ -135,11 +135,6 @@ tinymce.addI18n("zh_CN",{"#":"#","A - acute":"A - 高音","A - circumflex":"A - 
             <label class="font-label-md text-label-md text-on-surface">服务标题 <span class="text-error">*</span></label>
             <input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow placeholder-on-surface-variant/50" placeholder="例如：财富管理" type="text" id="serviceTitle">
           </div>
-          <!-- Subtitle -->
-          <div class="flex flex-col gap-2">
-            <label class="font-label-md text-label-md text-on-surface">副标题</label>
-            <input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow placeholder-on-surface-variant/50" placeholder="例如：快速办理，额度高" type="text" id="serviceSubtitle">
-          </div>
           <!-- 上传图标 -->
           <div class="flex flex-col gap-2">
             <label class="font-label-md text-label-md text-on-surface">上传图标</label>
@@ -165,23 +160,12 @@ tinymce.addI18n("zh_CN",{"#":"#","A - acute":"A - 高音","A - circumflex":"A - 
             <label class="font-label-md text-label-md text-on-surface">服务详情（富文本）</label>
             <textarea id="richEditor"></textarea>
           </div>
-          <!-- Status Toggle -->
-          <div class="flex items-center justify-between p-4 border border-outline-variant rounded-lg bg-surface-bright">
-            <div>
-              <p class="font-label-md text-label-md text-on-surface">服务状态</p>
-              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">启用后该服务将显示在官网首页</p>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input checked class="sr-only peer" type="checkbox" value="" id="serviceStatus">
-              <div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-fixed-dim"></div>
-            </label>
-          </div>
           <!-- Action Buttons -->
           <div class="flex justify-end gap-3 pt-4 border-t border-outline-variant">
             <a href="code.html" class="px-6 py-3 rounded-lg border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-colors" id="cancelBtn">取消</a>
             <button class="px-8 py-3 rounded-lg bg-primary text-on-primary font-label-md hover:bg-surface-tint transition-colors shadow-md flex items-center gap-2" id="submitBtn" onclick="submitForm()">
               <span class="material-symbols-outlined text-[18px]">save</span>
-              <span id="submitText">保存服务</span>
+              <span id="submitText">保存</span>
             </button>
           </div>
         </form>
@@ -205,6 +189,12 @@ function initIconUpload() {
   input.addEventListener('change', function (e) {
     var file = e.target.files[0];
     if (!file) return;
+    // 限制 2MB
+    if (file.size > 2 * 1024 * 1024) {
+      alert('图片不能超过 2MB，当前 ' + (file.size / 1024 / 1024).toFixed(2) + ' MB');
+      input.value = '';
+      return;
+    }
     fileNameEl.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
     var reader = new FileReader();
     reader.onload = function (ev) {
@@ -255,7 +245,14 @@ function initEditor() {
 
 // ====== 表单提交 ======
 function api(path, opts) {
-  return fetch(API_BASE + path, opts).then(function (r) { return r.json(); });
+  return fetch(API_BASE + path, opts).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).catch(function (e) {
+    if (e.message && e.message.startsWith('HTTP')) throw e;
+    // JSON parse error or network error
+    throw new Error(e.message || '无法连接服务器');
+  });
 }
 
 function getEditorContent() {
@@ -273,11 +270,10 @@ function submitForm() {
   var content = getEditorContent();
   var payload = {
     title: title,
-    subtitle: document.getElementById('serviceSubtitle').value.trim(),
     desc: content ? String(content).replace(/<[^>]*>/g, '').substring(0, 80) : title,
     detail: content || '',
     icon: selectedIcon,
-    status: document.getElementById('serviceStatus').checked ? 1 : 0
+    status: 1
   };
 
   var p = editId
@@ -291,12 +287,12 @@ function submitForm() {
     if (res.code !== 0) { alert(res.message || '保存失败'); resetBtn(); return; }
     alert(editId ? '更新成功！' : '新增成功！');
     window.location.href = 'code.html';
-  }).catch(function () { alert('无法连接服务器，请确认后端已启动'); resetBtn(); });
+  }).catch(function (e) { alert(e.message || '无法连接服务器，请确认后端已启动'); resetBtn(); });
 }
 
 function resetBtn() {
   document.getElementById('submitBtn').disabled = false;
-  document.getElementById('submitText').textContent = editId ? '更新服务' : '保存服务';
+  document.getElementById('submitText').textContent = editId ? '更新服务' : '保存';
 }
 
 // ====== 编辑模式加载 ======
@@ -314,8 +310,6 @@ function loadEditData() {
     var s = (res.data || []).find(function (x) { return x.id === editId; });
   if (!s) return;
   document.getElementById('serviceTitle').value = s.title;
-  document.getElementById('serviceSubtitle').value = s.subtitle || '';
-  document.getElementById('serviceStatus').checked = !!s.status;
   // 如果有图标（base64），显示预览
   if (s.icon && String(s.icon).startsWith('data:image')) {
     selectedIcon = s.icon;
@@ -346,11 +340,10 @@ if (location.protocol !== 'file:') {
     var content = getEditorContent();
     var payload = {
       title: title,
-      subtitle: document.getElementById('serviceSubtitle').value.trim(),
       desc: content ? String(content).replace(/<[^>]*>/g, '').substring(0, 80) : title,
       detail: content || '',
       icon: selectedIcon,
-      status: document.getElementById('serviceStatus').checked ? 1 : 0
+      status: 1
     };
     var p = editId
       ? api('/api/services/' + editId, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) })

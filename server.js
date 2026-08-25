@@ -25,18 +25,16 @@ const ADMIN_HTML = path.join(__dirname, '2026服务端代码', 'code.html');
 const ADD_SERVICE_HTML = path.join(__dirname, '2026服务端代码', 'add-service.html');
 const DETAIL_HTML = path.join(__dirname, '2026前端代码', 'service-detail.html');
 
-// ---------- MySQL 连接池（本地开发时如 MySQL 不可用，API 会返回空列表）----------
+// ---------- MySQL 连接池 ----------
 let pool = null;
 try {
-  const mysql2 = require('mysql2/promise');
-  pool = mysql2.createPool({
+  pool = mysql.createPool({
     host: 'localhost',
     user: 'root',
     database: 'jcspsh',
     charset: 'utf8mb4',
     connectTimeout: 1500
   });
-  // 异步验证连接
   (async () => {
     try { await pool.query('SELECT 1'); console.log('✅ MySQL 已连接'); }
     catch { pool = null; console.log('⚠️ MySQL 不可用，API 将返回空列表'); }
@@ -80,99 +78,135 @@ function serveHtml(res, file) {
 
 // ---------- API ----------
 async function handleApi(req, res, pathname) {
-  const m = pathname.match(/^\/api\/services\/(\d+)$/);
+  try {
+    const m = pathname.match(/^\/api\/services\/(\d+)$/);
 
-  // OPTIONS 预检
-  if (req.method === 'OPTIONS') {
-    res.writeHead(204, {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type'
-    });
-    return res.end();
-  }
+    // 登录接口
+    if (req.method === 'POST' && pathname === '/api/login') {
+      const body = await readBody(req);
+      if (body && body.username === 'admin' && body.password === 'calmer123') {
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Set-Cookie': 'admin_auth=1; Path=/; HttpOnly; Max-Age=86400'
+        });
+        return res.end(JSON.stringify({ code: 0, message: '登录成功' }));
+      }
+      return sendJson(res, 401, { code: 1, message: '账号或密码错误' });
+    }
 
-  // 列表
-  if (req.method === 'GET' && pathname === '/api/services') {
-    if (!pool) return sendJson(res, 200, { code: 0, data: [] });
-    try {
+    // 退出登录
+    if (req.method === 'GET' && pathname === '/api/logout') {
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Set-Cookie': 'admin_auth=; Path=/; HttpOnly; Max-Age=0'
+      });
+      return res.end(JSON.stringify({ code: 0 }));
+    }
+
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      return res.end();
+    }
+
+    // 列表
+    if (req.method === 'GET' && pathname === '/api/services') {
+      if (!pool) return sendJson(res, 200, { code: 0, data: [] });
       const [rows] = await pool.query(
         'SELECT id, title, subtitle, `desc`, detail, icon, status, DATE_FORMAT(created_at,"%Y-%m-%d") as created_at FROM services ORDER BY id DESC'
       );
       return sendJson(res, 200, { code: 0, data: rows });
-    } catch(e) { return sendJson(res, 200, { code: 0, data: [] }); }
-  }
-
-  // 新增
-  if (req.method === 'POST' && pathname === '/api/services') {
-    const body = await readBody(req);
-    if (!body || !body.title || !String(body.title).trim()) {
-      return sendJson(res, 400, { code: 1, message: '服务标题不能为空' });
     }
-    const now = new Date();
-    const pad = n => String(n).padStart(2, '0');
-    const created = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-    const [result] = await pool.query(
-      `INSERT INTO services (title, subtitle, \`desc\`, detail, icon, status, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [
-        String(body.title).trim(),
-        String(body.subtitle || '').trim(),
-        String(body.desc || '').trim(),
-        String(body.detail || body.desc || '').trim(),
-        String(body.icon || 'credit_card').trim(),
-        body.status === 0 ? 0 : 1,
-        created
-      ]
-    );
-    const [newItem] = await pool.query('SELECT * FROM services WHERE id = ?', [result.insertId]);
-    return sendJson(res, 200, { code: 0, data: newItem[0], message: '添加成功' });
-  }
 
-  // 更新 / 删除
-  if (m) {
-    const id = Number(m[1]);
-
-    if (req.method === 'PUT') {
+    // 新增
+    if (req.method === 'POST' && pathname === '/api/services') {
       const body = await readBody(req);
-      if (!body) return sendJson(res, 400, { code: 1, message: '请求体格式错误' });
-      if (body.title !== undefined && !String(body.title).trim()) {
+      if (!body || !body.title || !String(body.title).trim()) {
         return sendJson(res, 400, { code: 1, message: '服务标题不能为空' });
       }
-      const [existing] = await pool.query('SELECT * FROM services WHERE id = ?', [id]);
-      if (!existing.length) return sendJson(res, 404, { code: 1, message: '服务不存在' });
-      const s = existing[0];
-      const fields = {};
-      if (body.title !== undefined) fields.title = String(body.title).trim();
-      if (body.subtitle !== undefined) fields.subtitle = String(body.subtitle).trim();
-      if (body.desc !== undefined) fields['desc'] = String(body.desc).trim();
-      if (body.detail !== undefined) fields.detail = String(body.detail).trim();
-      if (body.icon !== undefined) fields.icon = String(body.icon).trim();
-      if (body.status !== undefined) fields.status = body.status ? 1 : 0;
-      if (Object.keys(fields).length > 0) {
-        const setParts = Object.keys(fields).map(k => {
-          if (k === 'desc') return '`desc` = ?';
-          return `${k} = ?`;
-        });
-        const vals = Object.values(fields);
-        await pool.query(
-          `UPDATE services SET ${setParts.join(', ')} WHERE id = ?`,
-          [...vals, id]
-        );
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const created = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const [result] = await pool.query(
+        `INSERT INTO services (title, subtitle, \`desc\`, detail, icon, status, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [
+          String(body.title).trim(),
+          String(body.subtitle || '').trim(),
+          String(body.desc || '').trim(),
+          String(body.detail || body.desc || '').trim(),
+          String(body.icon || 'credit_card').trim(),
+          body.status === 0 ? 0 : 1,
+          created
+        ]
+      );
+      const [newItem] = await pool.query('SELECT * FROM services WHERE id = ?', [result.insertId]);
+      return sendJson(res, 200, { code: 0, data: newItem[0], message: '添加成功' });
+    }
+
+    // 更新 / 删除
+    if (m) {
+      const id = Number(m[1]);
+
+      if (req.method === 'PUT') {
+        const body = await readBody(req);
+        if (!body) return sendJson(res, 400, { code: 1, message: '请求体格式错误' });
+        if (body.title !== undefined && !String(body.title).trim()) {
+          return sendJson(res, 400, { code: 1, message: '服务标题不能为空' });
+        }
+        const [existing] = await pool.query('SELECT * FROM services WHERE id = ?', [id]);
+        if (!existing.length) return sendJson(res, 404, { code: 1, message: '服务不存在' });
+        const s = existing[0];
+        const fields = {};
+        if (body.title !== undefined) fields.title = String(body.title).trim();
+        if (body.subtitle !== undefined) fields.subtitle = String(body.subtitle).trim();
+        if (body.desc !== undefined) fields['desc'] = String(body.desc).trim();
+        if (body.detail !== undefined) fields.detail = String(body.detail).trim();
+        if (body.icon !== undefined) fields.icon = String(body.icon).trim();
+        if (body.status !== undefined) fields.status = body.status ? 1 : 0;
+        if (Object.keys(fields).length > 0) {
+          const setParts = Object.keys(fields).map(k => {
+            if (k === 'desc') return '`desc` = ?';
+            return `${k} = ?`;
+          });
+          const vals = Object.values(fields);
+          await pool.query(
+            `UPDATE services SET ${setParts.join(', ')} WHERE id = ?`,
+            [...vals, id]
+          );
+        }
+        const [updated] = await pool.query('SELECT * FROM services WHERE id = ?', [id]);
+        return sendJson(res, 200, { code: 0, data: updated[0], message: '更新成功' });
       }
-      const [updated] = await pool.query('SELECT * FROM services WHERE id = ?', [id]);
-      return sendJson(res, 200, { code: 0, data: updated[0], message: '更新成功' });
+
+      if (req.method === 'DELETE') {
+        const [existing] = await pool.query('SELECT id FROM services WHERE id = ?', [id]);
+        if (!existing.length) return sendJson(res, 404, { code: 1, message: '服务不存在' });
+        await pool.query('DELETE FROM services WHERE id = ?', [id]);
+        return sendJson(res, 200, { code: 0, message: '删除成功' });
+      }
     }
 
-    if (req.method === 'DELETE') {
-      const [existing] = await pool.query('SELECT id FROM services WHERE id = ?', [id]);
-      if (!existing.length) return sendJson(res, 404, { code: 1, message: '服务不存在' });
-      await pool.query('DELETE FROM services WHERE id = ?', [id]);
-      return sendJson(res, 200, { code: 0, message: '删除成功' });
-    }
+    return sendJson(res, 404, { code: 1, message: '接口不存在' });
+  } catch (e) {
+    console.error('API error:', e.message);
+    return sendJson(res, 500, { code: 1, message: '服务器错误: ' + e.message });
   }
+}
 
-  return sendJson(res, 404, { code: 1, message: '接口不存在' });
+const LOGIN_HTML = path.join(__dirname, '2026服务端代码', 'login.html');
+
+// ---------- Cookie 解析 ----------
+function parseCookies(req) {
+  const cookies = {};
+  (req.headers.cookie || '').split(';').forEach(c => {
+    const [k, v] = c.trim().split('=');
+    if (k) cookies[k] = decodeURIComponent(v || '');
+  });
+  return cookies;
 }
 
 // ---------- 服务器 ----------
@@ -181,10 +215,24 @@ const server = http.createServer((req, res) => {
 
   if (pathname.startsWith('/api/')) return handleApi(req, res, pathname);
 
-  if (pathname === '/' || pathname === '/index.html') return serveHtml(res, FRONTEND_HTML);
+  // 登录页
+  if (pathname === '/login' || pathname === '/login.html') return serveHtml(res, LOGIN_HTML);
+
+  // 后台页面需要登录验证
+  if (pathname === '/admin' || pathname === '/admin.html' ||
+      pathname === '/add-service' || pathname === '/add-service.html') {
+    const cookies = parseCookies(req);
+    if (!cookies.admin_auth || cookies.admin_auth !== '1') {
+      res.writeHead(302, { 'Location': '/login' });
+      return res.end();
+    }
+  }
+
   if (pathname === '/admin' || pathname === '/admin.html') return serveHtml(res, ADMIN_HTML);
   if (pathname === '/add-service' || pathname === '/add-service.html') return serveHtml(res, ADD_SERVICE_HTML);
   if (pathname === '/service-detail' || pathname === '/service-detail.html') return serveHtml(res, DETAIL_HTML);
+  // 根路径 → 前端首页
+  if (pathname === '/' || pathname === '/index.html') return serveHtml(res, FRONTEND_HTML);
   // 静态资源：langs/*
   if (pathname.startsWith('/langs/')) {
     const langFile = path.join(__dirname, '2026服务端代码', pathname);
