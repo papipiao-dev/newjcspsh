@@ -1,0 +1,388 @@
+<!DOCTYPE html><html class="light" lang="zh" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>服务范围管理 - Fujian Wealth</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#d0dbed",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "surface-variant": "#d9e3f6",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "outline": "#737686",
+                      "outline-variant": "#c3c6d7",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#59df84",
+                      "tertiary": "#5a4200",
+                      "surface-bright": "#f8f9ff",
+                      "on-background": "#121c2a",
+                      "secondary-container": "#74fa9b",
+                      "inverse-primary": "#b4c5ff",
+                      "secondary-fixed": "#77fc9d",
+                      "surface-container": "#e6eeff",
+                      "on-secondary-fixed-variant": "#005226",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-secondary-container": "#007237",
+                      "surface-container-highest": "#d9e3f6",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#0052d9",
+                      "surface-tint": "#0353da",
+                      "on-secondary-fixed": "#00210b",
+                      "on-primary-container": "#cbd6ff",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9ff",
+                      "on-tertiary-fixed": "#261a00",
+                      "tertiary-fixed": "#ffdfa0",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#fbbc00",
+                      "on-error-container": "#93000a",
+                      "surface": "#f8f9ff",
+                      "on-tertiary-fixed-variant": "#5c4300",
+                      "secondary": "#006d34",
+                      "surface-container-high": "#dee9fc",
+                      "on-tertiary-container": "#ffd06d",
+                      "on-surface-variant": "#434654",
+                      "on-primary-fixed": "#00174b",
+                      "tertiary-container": "#785800",
+                      "on-surface": "#121c2a",
+                      "primary": "#003da6",
+                      "primary-fixed": "#dbe1ff",
+                      "inverse-surface": "#27313f",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit-xl": "64px",
+                      "margin-mobile": "20px",
+                      "gutter": "24px",
+                      "unit-sm": "8px",
+                      "unit-lg": "32px",
+                      "unit-md": "16px",
+                      "margin-desktop": "64px",
+                      "unit-xs": "4px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-xl": [
+                              "Manrope"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "headline-lg-mobile": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .drawer-open {
+            transform: translateX(0);
+        }
+        .drawer-closed {
+            transform: translateX(100%);
+        }
+        .backdrop-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .backdrop-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-low w-64 h-full fixed left-0 top-0 border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex flex-col p-4 overflow-y-auto z-20 hidden md:flex">
+<div class="flex flex-col gap-2 flex-grow mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform bg-primary-container text-on-primary-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-body-md text-body-md">PC服务管理</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_balance</span>
+<span class="font-body-md text-body-md">APP栏目管理</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">swap_horiz</span>
+<span class="font-body-md text-body-md">泳今优势</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">pie_chart</span>
+<span class="font-body-md text-body-md">贷款申请</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">verified_user</span>
+<span class="font-body-md text-body-md">手机号码</span>
+</a>
+<!-- Active State using intent matching, assuming Service Scope is under Settings or a dedicated tab if it existed, but forced active for requirements -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg active:scale-95 transition-transform text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-body-md text-body-md">banner管理</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover" data-alt="Professional headshot of a financial advisor wearing a dark suit against a crisp white background, modern corporate lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBljf3htyE0dJQJSmL4GpEbUn6fwMJDQ-OlilgQ6aux-4mA8RWFxVNPfYxTEiVfwVim8oeqJpRbL8KkLykwT5rTFkiXWCSRP2u6uTffi9t9yp1EiKJvrzcRkX-wk034G7bKgq0yXdNAweP0VWwt7L0oNM5eWXtVB7lGaCu4PsFFztQ-8QsiCOXv95HXK2KXlGMd6JFmXuy60NLWW8WHH7orOGx3l5eDOSM92oCKzAFpo0ZlNT-BTmhhnQ">
+<div>
+<p class="font-label-md text-on-surface">管理员</p>
+<p class="font-body-sm text-on-surface-variant">系统管理员</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- TopAppBar & Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 relative min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-surface border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none fixed top-0 left-0 md:left-64 right-0 h-16 z-10">
+<div class="flex justify-between items-center px-8 h-full w-full">
+<div class="flex items-center gap-8 h-full">
+<h2 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim md:hidden">Fujian Wealth</h2>
+
+<div class="flex flex-col justify-center h-full text-left"><h1 class="font-headline-md text-[18px] font-bold text-primary dark:text-primary-fixed-dim leading-tight">上海泳今金融信息服务系统v2.0 beta</h1><p class="text-on-surface-variant text-[12px] font-body-sm">Shanghai Branch</p></div></div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors" title="支持">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors" title="通知">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover ml-2" data-alt="Professional headshot of a financial advisor wearing a dark suit against a crisp white background, modern corporate lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA56PlkLJ41M8ij1m6wOWEVxrqxvS0ShFFf585o-c_hBakHmrXJRn_C6-cOmp4vZpEKmeV8FzBMdGs1l4-a9WGdEvTqgcFfW1PoU7GF76K6b5FKUTZu9YdzMe5N7hCcRXjhOZcK0LNq7UECnpfovgZ7SoE_ys4wWQEecga7PFUjRkiP93SLyjlTF_m2-fdhlfdXszg_NjdAesc4ZmuyaFOGsIbKhy8bIFrjG_lZYFfW6C-ZBY7fVLvpTg">
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin-mobile md:p-gutter bg-background overflow-x-hidden lg:p-gutter mt-16">
+<div class="max-w-container-max mx-auto w-full flex flex-col gap-4">
+<!-- System Branding Header -->
+
+<!-- Page Header -->
+<div class="flex items-center w-full mb-4"><div class="flex items-center gap-4">
+<h2 class="font-headline-md text-on-surface font-semibold">PC服务管理</h2>
+<button class="bg-primary text-on-primary font-label-sm px-4 py-2 rounded-lg hover:bg-surface-tint transition-colors shadow-md flex items-center gap-1.5 flex-shrink-0" onclick="toggleDrawer()">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span class="">新增内容</span>
+</button>
+</div></div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_20px_rgba(0,61,166,0.04)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-bright"><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">图标</th><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">标题</th><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">说明</th><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">创建时间</th><th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">操作</th></tr>
+</thead>
+<tbody class="divide-y divide-outline-variant"><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">credit_card</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">信用卡申请</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">提供多种银行信用卡在线申请服务，快速审批。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-10-24</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">payments</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">个人消费贷</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">无抵押个人信用贷款，满足日常消费需求。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-10-22</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">real_estate_agent</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">房屋抵押贷款</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">大额长期贷款，手续简便，利率优惠。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-09-15</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">store</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">企业经营贷</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">助力中小微企业成长，额度高，放款快。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-09-10</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">account_balance</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">理财咨询</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">专业理财顾问一对一服务，定制化资产配置方案。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-08-28</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">security</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">保险代理</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">涵盖寿险、财险、健康险等全方位保障。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-08-20</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">trending_up</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">证券开户</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">便捷在线开户，享受极速交易体验。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-08-15</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">savings</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">基金超市</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">精选全市场优质基金，助力财富稳健增值。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-08-05</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">account_balance_wallet</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">信托计划</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">高端财富管理工具，实现家族财富传承。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-07-22</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr><tr class="hover:bg-surface-container-low transition-colors group"><td class="py-4 px-6"><span class="material-symbols-outlined text-primary">diamond</span></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">黄金投资</p></td><td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">实物金、积存金等多种投资方式，避险保值。</p></td><td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">2023-07-10</td><td class="py-4 px-6 text-right"><button class="text-primary hover:text-surface-tint font-label-md transition-colors">编辑</button></td></tr></tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="p-4 border-t border-outline-variant bg-surface flex items-center justify-between">
+<p class="font-body-sm text-body-sm text-on-surface-variant">显示第 1 到 10 条，共 12 条</p>
+<div class="flex items-center gap-1"><button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" disabled=""><span class="material-symbols-outlined text-[20px]">chevron_left</span></button><button class="w-8 h-8 rounded flex items-center justify-center bg-primary text-on-primary font-label-md">1</button><button class="w-8 h-8 rounded flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors font-label-md">2</button><button class="w-8 h-8 rounded flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Backdrop for Drawer -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-40 transition-opacity duration-300 backdrop-hidden" id="drawerBackdrop" onclick="toggleDrawer()"></div>
+<!-- Add/Edit Service Drawer -->
+<aside class="fixed top-0 right-0 h-full w-full max-w-md bg-surface-container-lowest shadow-2xl z-50 transition-transform duration-300 ease-in-out drawer-closed flex flex-col" id="serviceDrawer">
+<!-- Drawer Header -->
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">添加新服务</h3>
+<button class="bg-primary text-on-primary font-label-md px-6 py-3 rounded-lg hover:bg-surface-tint transition-colors shadow-lg flex items-center gap-2 flex-shrink-0" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Drawer Body (Form) -->
+<div class="flex-1 overflow-y-auto p-6">
+<form class="flex flex-col gap-6">
+<!-- Title Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">服务标题 <span class="text-error">*</span></label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow placeholder-on-surface-variant/50" placeholder="例如：财富管理" type="text">
+</div>
+<!-- Description Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">描述</label>
+<textarea class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow placeholder-on-surface-variant/50 resize-none" placeholder="简要描述服务范围..." rows="4"></textarea>
+</div>
+<!-- Icon Selection -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">选择图标</label>
+<div class="grid grid-cols-5 gap-3">
+<button class="aspect-square rounded-lg border-2 border-primary bg-primary-container text-on-primary-container flex items-center justify-center transition-all" type="button">
+<span class="material-symbols-outlined">payments</span>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-all" type="button">
+<span class="material-symbols-outlined">credit_card</span>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-all" type="button">
+<span class="material-symbols-outlined">real_estate_agent</span>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-all" type="button">
+<span class="material-symbols-outlined">savings</span>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-all" type="button">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-all" type="button">
+<span class="material-symbols-outlined">trending_up</span>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-all" type="button">
+<span class="material-symbols-outlined">security</span>
+</button>
+<button class="aspect-square rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-all" type="button">
+<span class="material-symbols-outlined">diamond</span>
+</button>
+</div>
+</div>
+<!-- Status Toggle -->
+<div class="flex items-center justify-between p-4 border border-outline-variant rounded-lg bg-surface-bright mt-2">
+<div>
+<p class="font-label-md text-label-md text-on-surface">服务状态</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">立即启用此服务。</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value="">
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-fixed-dim"></div>
+</label>
+</div>
+</form>
+</div>
+<!-- Drawer Footer -->
+<div class="p-6 border-t border-outline-variant bg-surface flex justify-end gap-3">
+<button class="bg-primary text-on-primary font-label-md px-6 py-3 rounded-lg hover:bg-surface-tint transition-colors shadow-lg flex items-center gap-2 flex-shrink-0" onclick="toggleDrawer()">
+                取消
+            </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary text-on-primary font-label-md hover:bg-surface-tint transition-colors shadow-sm">
+                保存服务
+            </button>
+</div>
+</aside>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('serviceDrawer');
+            const backdrop = document.getElementById('drawerBackdrop');
+            
+            if (drawer.classList.contains('drawer-closed')) {
+                drawer.classList.remove('drawer-closed');
+                drawer.classList.add('drawer-open');
+                backdrop.classList.remove('backdrop-hidden');
+                backdrop.classList.add('backdrop-visible');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            } else {
+                drawer.classList.remove('drawer-open');
+                drawer.classList.add('drawer-closed');
+                backdrop.classList.remove('backdrop-visible');
+                backdrop.classList.add('backdrop-hidden');
+                document.body.style.overflow = ''; // Restore scrolling
+            }
+        }
+    </script>
+
+
+</body></html>

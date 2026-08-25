@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html class="light" lang="zh" style="">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>新增服务 - 闽商普惠后台管理</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "surface-dim": "#d0dbed", "on-primary-fixed-variant": "#003ea8", "surface-variant": "#d9e3f6",
+        "on-secondary": "#ffffff", "primary-fixed-dim": "#b4c5ff", "outline": "#737686",
+        "outline-variant": "#c3c6d7", "error": "#ba1a1a", "surface-container-lowest": "#ffffff",
+        "secondary-fixed-dim": "#59df84", "tertiary": "#5a4200", "surface-bright": "#f8f9ff",
+        "on-background": "#121c2a", "secondary-container": "#74fa9b", "inverse-primary": "#b4c5ff",
+        "secondary-fixed": "#77fc9d", "surface-container": "#e6eeff", "on-secondary-fixed-variant": "#005226",
+        "inverse-on-surface": "#eaf1ff", "on-secondary-container": "#007237", "surface-container-highest": "#d9e3f6",
+        "surface-container-low": "#eff4ff", "on-primary": "#ffffff", "primary-container": "#0052d9",
+        "surface-tint": "#0353da", "on-secondary-fixed": "#00210b", "on-primary-container": "#cbd6ff",
+        "error-container": "#ffdad6", "background": "#f8f9ff", "on-tertiary-fixed": "#261a00",
+        "tertiary-fixed": "#ffdfa0", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#fbbc00",
+        "on-error-container": "#93000a", "surface": "#f8f9ff", "on-tertiary-fixed-variant": "#5c4300",
+        "secondary": "#006d34", "surface-container-high": "#dee9fc", "on-tertiary-container": "#ffd06d",
+        "on-surface-variant": "#434654", "on-primary-fixed": "#00174b", "tertiary-container": "#785800",
+        "on-surface": "#121c2a", "primary": "#003da6", "primary-fixed": "#dbe1ff",
+        "inverse-surface": "#27313f", "on-error": "#ffffff"
+      },
+      "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      "spacing": { "unit-xl": "64px", "margin-mobile": "20px", "gutter": "24px", "unit-sm": "8px",
+        "unit-lg": "32px", "unit-md": "16px", "margin-desktop": "64px", "unit-xs": "4px", "container-max": "1280px" },
+      "fontFamily": {
+        "body-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-md": ["Hanken Grotesk"],
+        "headline-xl": ["Manrope"], "label-sm": ["Hanken Grotesk"], "headline-lg": ["Manrope"],
+        "headline-md": ["Manrope"], "headline-lg-mobile": ["Manrope"]
+      },
+      "fontSize": {
+        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+      }
+    }
+  }
+}
+</script>
+<!-- TinyMCE 6 核心库 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js"></script>
+<!-- TinyMCE 中文语言包（内联，零网络依赖） -->
+<script>
+tinymce.addI18n("zh_CN",{"#":"#","A - acute":"A - 高音","A - circumflex":"A - 折音","A - diaeresis":"A - 两点音","A - grave":"A - 重音","A - macron":"A - 长音","A - ring above":"A - 环上音","A - tilde":"A - 颚音","Accessibility":"辅助功能","Accordion":"折叠面板","Accordion body...":"折叠面板正文...","Accordion summary...":"折叠面板摘要...","Action":"动作","Activity":"活动","Address":"地址","Advanced":"高级","Align":"对齐","Align center":"中间对齐","Align left":"左边对齐","Align right":"右边对齐","Alignment":"对齐","Alignment {0}":"对齐{0}","All":"所有","Alpha":"Alpha (α)","Alternative description":"替代说明","Alternative source":"镜像","Alternative source URL":"替代来源网址","Anchor":"锚点","Anchor...":"锚点...","Anchors":"锚点","Animals and Nature":"动物和自然","Arrows":"箭头","B":"B","Background color":"背景颜色","Background color {0}":"背景颜色 {0}","Beta":"Beta (β)","Black":"黑色","Block":"块","Block {0}":"文本块{0}","Blockquote":"引文区块","Blocks":"基块","Blue":"蓝色","Blue component":"蓝色成分","Body":"表体","Bold":"粗体","Border":"框线","Border color":"框线颜色","Border style":"边框样式","Border width":"边框宽度","Bottom":"下方对齐","Browse files":"浏览文件","Browse for an image":"浏览图像","Browse links":"浏览链接","Bullet list":"项目符号","C - cedilla":"C - 软音符","Cancel":"取消","Capitalization":"大写","Caption":"标题","Cell":"单元格","Cell padding":"单元格边距","Cell spacing":"单元格间距","Cell type":"单元格类型","Center":"居中","Center align":"居中对齐","Character":"字符","Character count":"字符数","Charmap":"字符映射","Checkmark":"复选框","Circle":"圆圈","Class":"类别","Clear formatting":"清除格式","Click or drag to move":"点击或拖动以移动","Clipboard":"剪贴板","Close":"关闭","Close dialog":"关闭对话框","Code":"代码","Code sample":"代码示例","Code view":"代码视图","Color":"颜色","Color Picker":"颜色选择器","Color swatch":"颜色块","Column":"列","Column group":"列组","Column header":"列标题","Columns":"列","Comma":"逗号","Confirm":"确认","Constrain proportions":"保持比例","Content":"内容","Content embedded":"内容已嵌入","Convert to table":"转换为表格","Convert to table 2":"转换为表格 2","Copy":"复制","Copy link":"复制链接","Copy link address":"复制链接地址","Copy row":"复制行","Could not find the specified string.":"未找到指定文本。","Could not load external image.":"无法加载外部图像。","Could not load image":"无法加载图像","Course":"课程","Cut":"剪切","D":"D","Dark gray":"深灰色","Dash":"破折号","Date":"日期","Date/time":"日期/时间","Decorative":"装饰","Decrease indent":"减少缩进","Decrease level":"降低层级","Default":"默认","Delete":"删除","Delete column":"删除列","Delete embed":"删除嵌入","Delete row":"删除行","Delete table":"删除表格","Description":"说明","Desktop":"桌面","Dimensions":"尺寸","Disc":"圆点","Div":"分区","Divide":"除","Doctype":"文档类型","Document":"文档","Document properties":"文档属性","Document structure":"文档结构","Domain":"域名","Dot":"点","Down":"下","Download":"下载","Drag or paste image here":"拖放或粘贴图像到此处","Drop":"放置","Duplicate":"重复","Duplicate column":"复制列","Duplicate row":"复制行","E":"E","Edit":"编辑","Edit block":"编辑块","Edit image":"编辑图像","Edit link":"编辑链接","Edit the uploaded file":"编辑上传的文件","Editor anchor":"编辑器锚点","Editor viewport":"编辑器视口","Embed":"嵌入","Emoticons":"表情符号","Enter a URL":"输入网址","Enter group name":"输入组名称","Enter key":"回车键","Enter the url":"输入网址","Entity":"实体","Equal":"等于","Error":"错误","Error form post, changes couldn't be saved":"错误表单提交，更改无法保存","Exit fullscreen":"退出全屏","External link":"外部链接","F":"F","Failed to load the image: {0}":"无法加载图像：{0}","Failed to initialize plugin: {0}":"无法初始化插件：{0}","Failed to load editor: {0}":"无法加载编辑器：{0}","Failed to load plugin: {0} from url {1}":"无法加载插件：{0}，来自网址 {1}","Failed to load plugin url: {0}":"无法加载插件网址：{0}","Failed to load theme url: {0}":"无法加载主题网址：{0}","Failed to process block, please try again.":"无法处理块，请重试。","Failed to upload file: {0}":"无法上传文件：{0}","File":"文件","File not found: {0}":"文件未找到：{0}","Files of type":"文件类型","Find":"查找","Find and replace":"查找和替换","Find whole words only":"仅查找整个单词","First":"第一","First character":"第一个字符","First level":"第一级","First row":"第一行","Flags":"标志","Flow":"流","Focus on menubar":"聚焦菜单栏","Focus on statusbar":"聚焦状态栏","Focus on toolbar":"聚焦工具栏","Focus on toolbars":"聚焦工具栏","Folder":"文件夹","Font Family":"字体系列","Font Sizes":"字体大小","Footer":"页脚","Format":"格式","Format painter":"格式刷","Formats":"格式","Frame":"框架","Fullscreen":"全屏","G":"G","Gamma":"Gamma (γ)","General":"常规","Get help":"获取帮助","Grid":"网格","Group":"组","H":"H","Hairline":"极细线","Hand":"手","Header":"页眉","Header cell":"标题单元格","Header/footer":"页眉/页脚","Headers":"标题","Heading":"标题","Heading 1":"标题 1","Heading 2":"标题 2","Heading 3":"标题 3","Heading 4":"标题 4","Heading 5":"标题 5","Heading 6":"标题 6","Heart":"心","Height":"高度","Help":"帮助","Hex Color":"十六进制颜色","Hide block":"隐藏块","Hide header":"隐藏页眉","Hide path":"隐藏路径","Highlight":"高亮","History":"历史","Horizontal":"水平","Horizontal line":"水平线","Horizontal space":"水平间距","Hspace":"水平间距","HTML5 audio":"HTML5 音频","HTML5 video":"HTML5 视频","I":"I","Ifrit":"Ifrit","Ignore":"忽略","Ignore all":"全部忽略","Image":"图像","Image dimensions":"图像尺寸","Image is decorative":"图像为装饰","Image list":"图像列表","Image link":"图像链接","Image options":"图像选项","Image preview":"图像预览","Image properties":"图像属性","Image source":"图像来源","Image upload":"图像上传","Image upload failed.":"图像上传失败。","Increase indent":"增加缩进","Increase level":"提高层级","Inline":"内联","Inner":"内部","Input":"输入","Insert":"插入","Insert/edit code sample":"插入/编辑代码示例","Insert/edit image":"插入/编辑图像","Insert/edit link":"插入/编辑链接","Insert/edit media":"插入/编辑媒体","Insert/edit video":"插入/编辑视频","Insert row after":"在下方插入行","Insert row before":"在上方插入行","Insert table":"插入表格","Insert template":"插入模板","Insert video":"插入视频","Insert video description":"插入视频描述","Invalid color name \"{0}\".":"无效的颜色名称\"{0}\"。","Invalid data.":"无效数据。","Invalid form post, changes couldn't be saved":"无效的表单提交，更改无法保存","Invalid hexadecimal color value.":"无效的十六进制颜色值。","Invalid RGB hex value.":"无效的 RGB 十六进制值。","Invalid url":"无效网址","Invert":"反转","Is decorative":"装饰","Italic":"斜体","J":"J","Justify":"两端对齐","K":"K","Key":"键","Keywords":"关键词","Keyboard Navigation":"键盘导航","L":"L","Labeled":"带标签","Language":"语言","Landscape":"横向","Last":"最后","Last character":"最后一个字符","Last modified":"最后修改","Last row":"最后一行","Layout":"布局","Left":"左","Left align":"左边对齐","Left to right":"从左到右","Level":"级别","Light":"浅色","Light gray":"浅灰色","Line":"行","Line height":"行高","Link":"链接","Link list":"链接列表","Link to your file":"链接到您的文件","Link...":"链接...","Loading":"加载中","Loading...":"加载中...","Location":"位置","Lock":"锁定","Log in":"登录","Log out":"登出","Lower Alpha":"小写字母","Lower Greek":"小写希腊字母","Lower Roman":"小写罗马字母","M":"M","Margin":"边距","Match case":"匹配大小写","Match whole word":"匹配整个单词","Math":"数学","Maximize":"最大化","Medium dashed":"中等虚线","Medium dotted":"中等点线","Medium solid":"中等实线","Merge":"合并","Merge cells":"合并单元格","Message":"消息","Middle":"中间","Middle align":"中间对齐","Migrate all settings":"迁移所有设置","Migrating from TinyMCE {0} to {1}.":"从 TinyMCE {0} 迁移到 {1}。","Minimize":"最小化","Mirror":"镜像","Mixed":"混合","Modified":"已修改","More":"更多","More...":"更多...","Move":"移动","Move block":"移动块","Move down":"下移","Move left":"左移","Move right":"右移","Move up":"上移","N":"N","Navigate to the first element in the menubar":"导航到菜单栏的第一个元素","Navigate to the first element in the statusbar":"导航到状态栏的第一个元素","Navigate to the first element in the toolbar":"导航到工具栏的第一个元素","Navigate to the first element in the toolbars":"导航到工具栏的第一个元素","Navigate to the first toolbar button":"导航到第一个工具栏按钮","Navigate to the last element in the menubar":"导航到菜单栏的最后一个元素","Navigate to the last element in the statusbar":"导航到状态栏的最后一个元素","Navigate to the last element in the toolbar":"导航到工具栏的最后一个元素","Navigate to the last element in the toolbars":"导航到工具栏的最后一个元素","Navigate to the last toolbar button":"导航到最后一个工具栏按钮","Nested":"嵌套","New document":"新文档","New image":"新图像","New row":"新行","Next":"下一个","Next character":"下一个字符","Next result":"下一个结果","No":"否","No alignment":"无对齐","No color":"无颜色","No selection":"未选择","None":"无","Normal":"正常","Normal (default)":"正常（默认）","Not a valid color.":"无效颜色。","Not set":"未设置","Note":"注释","Notes":"笔记","Number":"数字","Numbered list":"编号列表","O":"O","Object":"对象","Odd":"奇数","Off":"关闭","Ok":"确定","On":"打开","Open":"打开","Open dialog":"打开对话框","Open in new window":"在新窗口打开","Open link":"打开链接","Open link in...":"打开链接于...","Open menu":"打开菜单","Open menus":"打开菜单","Options":"选项","Or":"或","Ordered list":"有序列表","Other...":"其他...","Outer":"外部","Outline":"轮廓","P":"P","Page break":"分页符","Page style":"页面样式","Page type":"页面类型","Paragraph":"段落","Paragraph...":"段落...","Part":"部分","Paste":"粘贴","Paste as text":"粘贴为文本","Paste is blocked":"粘贴被阻止","Paste row after":"粘贴在下方","Paste row before":"粘贴在上方","Paste your embed code below:":"在下方粘贴嵌入代码：","Path":"路径","Path is based on":"路径基于","Permanent":"永久","Person":"人物","Phone":"电话","Please click or drag an image or video file to upload.":"请点击或拖动图像/视频文件以进行上传。","Please specify a URL or video id":"请指定网址或视频 ID","Please wait":"请稍候","Plugins":"插件","Plus":"加","Popup":"弹出","Portrait":"纵向","Position":"位置","Powerpoint":"Powerpoint","Pre":"预格式化","Preformatted":"预格式化","Preview":"预览","Preview as":"预览为","Preview failed":"预览失败","Previous":"上一个","Previous character":"上一个字符","Previous result":"上一个结果","Print":"打印","Priority":"优先级","Procedure":"过程","Processing":"处理中","Profile":"配置文件","Properties":"属性","Public":"公开","Purple":"紫色","Q":"Q","Question":"问题","Quote":"引号","R":"R","Random":"随机","Range":"范围","Re-apply":"重新应用","Read":"读取","Read more":"阅读更多","Red":"红色","Red component":"红色成分","Redo":"重做","Refresh":"刷新","Remove":"删除","Remove color":"删除颜色","Remove embed":"删除嵌入","Remove link":"删除链接","Remove link?":"删除链接？","Rename":"重命名","Replace":"替换","Replace all":"全部替换","Replace with":"替换为","Replace with:":"替换为：","Repository":"仓库","Reset":"重置","Reset to default":"重置为默认","Resize":"调整大小","Responsive":"响应式","Restore":"恢复","Restore draft":"恢复草稿","Restore last draft":"恢复上一个草稿","Right":"右","Right align":"右边对齐","Right to left":"从右到左","Row":"行","Row group":"行组","Row header":"行标题","Row properties":"行属性","Row type":"行类型","Rows":"行","S":"S","Save":"保存","Save as":"另存为","Saved":"已保存","Scope":"作用域","Screen reader":"屏幕阅读器","Scroll to element":"滚动到元素","Search":"搜索","Search...":"搜索...","Search by keyword":"按关键字搜索","Search results":"搜索结果","Search term":"搜索词","Search/Replace":"搜索/替换","Section":"部分","Select":"选择","Select a font family":"选择字体系列","Select a font size":"选择字体大小","Select all":"全选","Select block":"选择块","Select color":"选择颜色","Select component":"选择成分","Select font":"选择字体","Select group":"选择组","Select horizontal":"水平选择","Select language":"选择语言","Select row":"选择行","Select vertical":"垂直选择","Select your file":"选择您的文件","Selected":"已选择","Selected file:":"已选择的文件：","Selection":"选择","Selection mode":"选择模式","Session":"会话","Shadow":"阴影","Shape":"形状","Shift":"Shift","Shortcuts":"快捷键","Show":"显示","Show blocks":"显示块","Show caption":"显示标题","Show title":"显示标题","Show visual aids":"显示视觉辅助","Sidebar":"侧边栏","Sign in":"登录","Size":"大小","Skip to content":"跳转到内容","Smart":"智能","Smiley":"表情","Solid":"实线","Sort":"排序","Sort by":"排序方式","Sort by column":"按列排序","Source":"来源","Source code":"源代码","Source list":"来源列表","Source URL":"来源网址","Spaces":"空格","Special character":"特殊字符","Special characters":"特殊字符","Spellcheck":"拼写检查","Spellcheck Language":"拼写检查语言","Split":"拆分","Split cell":"拆分单元格","Split vertically":"垂直拆分","Square":"方块","Stack":"堆叠","Start":"开始","Start import":"开始导入","Start level":"起始级别","Status":"状态","Stop":"停止","Strikethrough":"删除线","Structure":"结构","Style":"样式","Subscript":"下标","Summary":"摘要","Superscript":"上标","Symbols":"符号","Symbols and emojis":"符号和表情","T":"T","Table":"表格","Table alignment":"表格对齐","Table properties":"表格属性","Tabular":"表格","Target":"目标","Template":"模板","Templates":"模板","Templates description":"模板描述","Templates list":"模板列表","Temporary":"临时","Temporary file":"临时文件","Text":"文本","Text color":"文本颜色","Text color {0}":"文本颜色 {0}","Text to display":"显示文本","The URL must be a valid path.":"网址必须是有效的路径。","The URL must be a valid URL.":"网址必须是有效的网址。","The URL must be a valid path or URL.":"网址必须是有效的路径或网址。","The URL must end with a slash character.":"网址必须以斜杠字符结尾。","The content is empty.":"内容为空。","The element is already selected.":"该元素已被选择。","The element is not selected.":"该元素未被选择。","The focus is on the menubar.":"焦点在菜单栏。","The focus is on the statusbar.":"焦点在状态栏。","The focus is on the toolbar.":"焦点在工具栏。","The focus is on the toolbars.":"焦点在工具栏。","The page is empty.":"页面为空。","The selected cell is a header cell.":"所选单元格是标题单元格。","The selected cell is not a header cell.":"所选单元格不是标题单元格。","The selection is empty.":"选择为空。","The URL must be a valid path.":"网址必须是有效的路径。","Theme":"主题","Thin":"细","This image has an empty alt attribute.":"该图像的 alt 属性为空。","Thumb":"拇指","Tilde":"颚音","Time":"时间","Time picker":"时间选择器","Timer":"计时器","Tiny":"Tiny","TinyMCE":"TinyMCE","TinyMCE is in read only mode":"TinyMCE 处于只读模式","TinyMCE toolbar":"TinyMCE 工具栏","TinyMCE is in read only mode":"TinyMCE 处于只读模式","Title":"标题","Toggle fullscreen":"切换全屏","Toggle inbetween":"切换中间","Toggle inline":"切换内联","Toggle scroll":"切换滚动","Toggle sidebar":"切换侧边栏","Toggle split":"切换拆分","Toggle source":"切换源码","Toggle spellcheck":"切换拼写检查","Toggle visual aids":"切换视觉辅助","Toggle word count":"切换字数统计","Toolbar":"工具栏","Toolbar group":"工具栏组","Toolbars":"工具栏","Tools":"工具","Top":"上方对齐","Top align":"上方对齐","Transition":"过渡","Trim":"修剪","Type":"类型","U":"U","Unalign":"取消对齐","Uncollapse":"取消折叠","Underline":"下划线","Undo":"撤销","Unlink":"取消链接","Unlock":"解锁","Unordered list":"无序列表","Unset":"取消设置","Up":"上","Update":"更新","Update link":"更新链接","Upload":"上传","Upload failed":"上传失败","Upper Alpha":"大写字母","Upper Greek":"大写希腊字母","Upper Roman":"大写罗马字母","Upper left":"左上","Upper right":"右上","Url":"网址","Url type":"网址类型","Usage":"用法","Use Ctrl+V for keyboard shortcuts.":"使用 Ctrl+V 作为键盘快捷键。","Use Ctrl+Shift+V to paste as plain text.":"使用 Ctrl+Shift+V 粘贴为纯文本。","Use Ctrl+Shift+Z to redo.":"使用 Ctrl+Shift+Z 重做。","Use Ctrl+Y to redo.":"使用 Ctrl+Y 重做。","Use Ctrl+Z to undo.":"使用 Ctrl+Z 撤销。","Use meta to access keys":"使用 meta 键访问按键","User":"用户","V":"V","Value":"值","Various":"各种","Vcenter":"垂直居中","Vspace":"垂直间距","W":"W","Warning":"警告","Watch":"观看","Watermark":"水印","Web":"网络","Weblinks":"网络链接","Website":"网站","Week":"周","Weight":"权重","Wider":"更宽","Width":"宽度","Word":"单词","Word count":"字数统计","Word count plugin is loading...":"字数统计插件加载中...","Word count plugin is not available.":"字数统计插件不可用。","Wrap":"换行","Wrap text":"换行文本","Wrap with":"换行为","X":"X","X-axis":"X 轴","X-axis label":"X 轴标签","Y":"Y","Y-axis":"Y 轴","Y-axis label":"Y 轴标签","Yes":"是","You are using":"您正在使用","You can use the following shortcuts to navigate using the keyboard only:":"您可以使用以下快捷键仅通过键盘导航：","You have unsaved changes are you sure you want to navigate away?":"您有未保存的更改，确定要离开吗？","Your browser doesn't support direct access to the clipboard. Please use the Ctrl+X/C/V keyboard shortcuts instead.":"您的浏览器不支持直接访问剪贴板。请使用 Ctrl+X/C/V 键盘快捷键。","Your image has been uploaded.":"您的图像已上传。","Your image failed to upload.":"您的图像上传失败。","Zoom in":"放大","Zoom out":"缩小","{0} characters":"{0} 个字符","{0} columns":"{0} 列","{0} rows":"{0} 行","{0} words":"{0} 个字","{0} {1}":"{0} {1}","{0} of {1}":"{0} 的 {1}","{0} is not a valid color.":"{0} 不是有效的颜色。","{0} is not a valid file type.":"{0} 不是有效的文件类型。","{0} is not a valid size.":"{0} 不是有效的大小。","{0} is not a valid value.":"{0} 不是有效的值。","{0} is not a valid value. Please enter a number between {1} and {2}.":"{0} 不是有效的值。请输入 {1} 到 {2} 之间的数字。","{0} is not a valid value. Please enter a valid value.":"{0} 不是有效的值。请输入有效的值。","{0} is not a valid value.":"{0} 不是有效的值。","{0} is not a valid value. Please enter a valid {1}.":"{0} 不是有效的值。请输入有效的 {1}。","{0} is not a valid value.":"{0} 不是有效的值。","{0} is not a valid value.":"{0} 不是有效的值。","{0} is not a valid value.":"{0} 不是有效的值。","{0} is not a valid value.":"{0} 不是有效的值。","{0} is not a valid value.":"{0} 不是有效的值。"});
+</script>
+<style>
+  .tox.tox-tinymce { border-radius: 0.5rem !important; border-color: #c3c6d7 !important; }
+  .tox .tox-editor-header { background: #f8f9ff !important; border-bottom: 1px solid #c3c6d7 !important; }
+  .tox .tox-toolbar__group { padding: 0 2px !important; }
+  .tox .tox-tbtn { height: 28px !important; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-low w-64 h-full fixed left-0 top-0 border-r border-outline-variant shadow-sm flex flex-col p-4 overflow-y-auto z-20 hidden md:flex">
+  <div class="flex flex-col gap-2 flex-grow mt-4">
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200 active:scale-95 transition-transform bg-primary-container text-on-primary-container" href="code.html">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+      <span class="font-body-md text-body-md">PC服务管理</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 active:scale-95 transition-transform" href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_balance</span>
+      <span class="font-body-md text-body-md">APP栏目管理</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 active:scale-95 transition-transform" href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">swap_horiz</span>
+      <span class="font-body-md text-body-md">泳今优势</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 active:scale-95 transition-transform" href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">pie_chart</span>
+      <span class="font-body-md text-body-md">贷款申请</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200 active:scale-95 transition-transform" href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">verified_user</span>
+      <span class="font-body-md text-body-md">手机号码</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg active:scale-95 transition-transform text-on-surface-variant hover:bg-surface-container-high" href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+      <span class="font-body-md text-body-md">banner管理</span>
+    </a>
+  </div>
+  <div class="mt-auto pt-4 border-t border-outline-variant">
+    <div class="flex items-center gap-3">
+      <img alt="User profile photo" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBljf3htyE0dJQJSmL4GpEbUn6fwMJDQ-OlilgQ6aux-4mA8RWFxVNPfYxTEiVfwVim8oeqJpRbL8KkLykwT5rTFkiXWCSRP2u6uTffi9t9yp1EiKJvrzcRkX-wk034G7bKgq0yXdNAweP0VWwt7L0oNM5eWXtVB7lGaCu4PsFFztQ-8QsiCOXv95HXK2KXlGMd6JFmXuy60NLWW8WHH7orOGx3l5eDOSM92oCKzAFpo0ZlNT-BTmhhnQ">
+      <div>
+        <p class="font-label-md text-on-surface">管理员</p>
+        <p class="font-body-sm text-on-surface-variant">系统管理员</p>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 relative min-h-screen">
+  <header class="bg-white border-b border-outline-variant shadow-sm fixed top-0 left-0 md:left-64 right-0 h-16 z-10">
+    <div class="flex justify-between items-center px-8 h-full w-full">
+      <div class="flex items-center gap-8 h-full">
+        <div class="flex flex-col justify-center h-full text-left">
+          <h1 class="font-headline-md text-[18px] font-bold text-primary leading-tight">上海泳今金融信息服务系统v2.0 beta</h1>
+          <p class="text-on-surface-variant text-[12px] font-body-sm">Shanghai Branch</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="code.html" class="text-primary hover:text-surface-tint font-label-md flex items-center gap-1 transition-colors" id="backLink">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>返回列表
+        </a>
+        <img alt="User profile" class="w-8 h-8 rounded-full object-cover ml-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA56PlkLJ41M8ij1m6wOWEVxrqxvS0ShFFf585o-c_hBakHmrXJRn_C6-cOmp4vZpEKmeV8FzBMdGs1l4-a9WGdEvTqgcFfW1PoU7GF76K6b5FKUTZu9YdzMe5N7hCcRXjhOZcK0LNq7UECnpfovgZ7SoE_ys4wWQEecga7PFUjRkiP93SLyjlTF_m2-fdhlfdXszg_NjdAesc4ZmuyaFOGsIbKhy8bIFrjG_lZYFfW6C-ZBY7fVLvpTg">
+      </div>
+    </div>
+  </header>
+  <main class="flex-1 p-margin-mobile md:p-gutter bg-background overflow-x-hidden lg:p-gutter mt-16">
+    <div class="max-w-container-max mx-auto w-full flex flex-col gap-4">
+      <div class="flex items-center w-full mb-4">
+        <h2 class="font-headline-md text-on-surface font-semibold" id="pageTitle">新增服务</h2>
+      </div>
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_20px_rgba(0,61,166,0.04)] overflow-hidden p-6">
+        <form class="flex flex-col gap-6" onsubmit="return false;">
+          <!-- Title -->
+          <div class="flex flex-col gap-2">
+            <label class="font-label-md text-label-md text-on-surface">服务标题 <span class="text-error">*</span></label>
+            <input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow placeholder-on-surface-variant/50" placeholder="例如：财富管理" type="text" id="serviceTitle">
+          </div>
+          <!-- Subtitle -->
+          <div class="flex flex-col gap-2">
+            <label class="font-label-md text-label-md text-on-surface">副标题</label>
+            <input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow placeholder-on-surface-variant/50" placeholder="例如：快速办理，额度高" type="text" id="serviceSubtitle">
+          </div>
+          <!-- Icon Library -->
+          <div class="flex flex-col gap-2">
+            <label class="font-label-md text-label-md text-on-surface">选择图标</label>
+            <!-- Search -->
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]">search</span>
+              <input id="iconSearch" class="w-full pl-9 pr-4 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" placeholder="搜索图标名称（如：信用卡、贷款、汽车）" type="text">
+            </div>
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-1.5" id="iconCats">
+              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-primary text-on-primary transition-colors" data-cat="all" type="button">全部</button>
+              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="loan" type="button">贷款</button>
+              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="finance" type="button">金融</button>
+              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="business" type="button">商业</button>
+              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="security" type="button">安全</button>
+              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="life" type="button">生活</button>
+              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="other" type="button">其他</button>
+            </div>
+            <!-- Icon Grid -->
+            <div class="max-h-72 overflow-y-auto border border-outline-variant rounded-lg bg-surface-container-lowest p-3" id="iconGrid">
+              <!-- Dynamically rendered -->
+            </div>
+            <p class="text-xs text-on-surface-variant" id="iconHint">已选择：<span class="font-medium text-primary">payments</span></p>
+          </div>
+          <!-- Rich Text Editor -->
+          <div class="flex flex-col gap-2">
+            <label class="font-label-md text-label-md text-on-surface">服务详情（富文本）</label>
+            <textarea id="richEditor"></textarea>
+          </div>
+          <!-- Status Toggle -->
+          <div class="flex items-center justify-between p-4 border border-outline-variant rounded-lg bg-surface-bright">
+            <div>
+              <p class="font-label-md text-label-md text-on-surface">服务状态</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">启用后该服务将显示在官网首页</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input checked class="sr-only peer" type="checkbox" value="" id="serviceStatus">
+              <div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-fixed-dim"></div>
+            </label>
+          </div>
+          <!-- Action Buttons -->
+          <div class="flex justify-end gap-3 pt-4 border-t border-outline-variant">
+            <a href="code.html" class="px-6 py-3 rounded-lg border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-colors" id="cancelBtn">取消</a>
+            <button class="px-8 py-3 rounded-lg bg-primary text-on-primary font-label-md hover:bg-surface-tint transition-colors shadow-md flex items-center gap-2" id="submitBtn" onclick="submitForm()">
+              <span class="material-symbols-outlined text-[18px]">save</span>
+              <span id="submitText">保存服务</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+var API_BASE = (location.protocol === 'file:') ? 'http://localhost:3000' : '';
+var selectedIcon = 'payments';
+var editId = null;
+var currentCat = 'all';
+var searchQuery = '';
+
+// ====== 图标库（金融/商业/生活分类） ======
+var ICON_LIBRARY = [
+  // loan
+  { name: 'credit_card', cn: '信用卡', cat: 'loan' },
+  { name: 'payments', cn: '支付', cat: 'loan' },
+  { name: 'account_balance_wallet', cn: '钱包', cat: 'loan' },
+  { name: 'money', cn: '现金', cat: 'loan' },
+  { name: 'savings', cn: '储蓄', cat: 'loan' },
+  { name: 'attach_money', cn: '货币', cat: 'loan' },
+  { name: 'currency_exchange', cn: '兑换', cat: 'loan' },
+  { name: 'account_balance', cn: '银行', cat: 'loan' },
+  // finance
+  { name: 'trending_up', cn: '增长', cat: 'finance' },
+  { name: 'trending_down', cn: '下降', cat: 'finance' },
+  { name: 'show_chart', cn: '图表', cat: 'finance' },
+  { name: 'pie_chart', cn: '饼图', cat: 'finance' },
+  { name: 'bar_chart', cn: '柱状图', cat: 'finance' },
+  { name: 'monitoring', cn: '监控', cat: 'finance' },
+  { name: 'query_stats', cn: '统计', cat: 'finance' },
+  { name: 'stacked_line_chart', cn: '趋势线', cat: 'finance' },
+  { name: 'candlestick_chart', cn: 'K线图', cat: 'finance' },
+  { name: 'price_change', cn: '价格变动', cat: 'finance' },
+  // business
+  { name: 'store', cn: '商店', cat: 'business' },
+  { name: 'storefront', cn: '门店', cat: 'business' },
+  { name: 'business', cn: '企业', cat: 'business' },
+  { name: 'corporate_fare', cn: '公司', cat: 'business' },
+  { name: 'domain', cn: '域名', cat: 'business' },
+  { name: 'shopping_cart', cn: '购物车', cat: 'business' },
+  { name: 'inventory_2', cn: '库存', cat: 'business' },
+  { name: 'handshake', cn: '合作', cat: 'business' },
+  { name: 'diversity_3', cn: '团队', cat: 'business' },
+  { name: 'groups', cn: '团队2', cat: 'business' },
+  { name: 'work', cn: '工作', cat: 'business' },
+  { name: 'badge', cn: '徽章', cat: 'business' },
+  // security
+  { name: 'security', cn: '安全', cat: 'security' },
+  { name: 'verified_user', cn: '认证', cat: 'security' },
+  { name: 'shield', cn: '盾牌', cat: 'security' },
+  { name: 'key', cn: '密钥', cat: 'security' },
+  { name: 'fingerprint', cn: '指纹', cat: 'security' },
+  { name: 'lock', cn: '锁', cat: 'security' },
+  { name: 'admin_panel_settings', cn: '管理面板', cat: 'security' },
+  { name: 'policy', cn: '政策', cat: 'security' },
+  // life
+  { name: 'directions_car', cn: '汽车', cat: 'life' },
+  { name: 'real_estate_agent', cn: '房产', cat: 'life' },
+  { name: 'home_work', cn: '房屋', cat: 'life' },
+  { name: 'diamond', cn: '钻石', cat: 'life' },
+  { name: 'celebration', cn: '庆祝', cat: 'life' },
+  { name: 'emoji_events', cn: '奖牌', cat: 'life' },
+  { name: 'military_tech', cn: '军章', cat: 'life' },
+  { name: 'star', cn: '星级', cat: 'life' },
+  { name: 'favorite', cn: '收藏', cat: 'life' },
+  { name: 'local_fire_department', cn: '紧急', cat: 'life' },
+  // other
+  { name: 'rocket_launch', cn: '火箭', cat: 'other' },
+  { name: 'flight', cn: '飞行', cat: 'other' },
+  { name: 'language', cn: '语言', cat: 'other' },
+  { name: 'public', cn: '全球', cat: 'other' },
+  { name: 'support_agent', cn: '客服', cat: 'other' },
+  { name: 'headset_mic', cn: '客服2', cat: 'other' },
+  { name: 'calendar_month', cn: '日历', cat: 'other' },
+  { name: 'schedule', cn: '时间', cat: 'other' },
+  { name: 'bolt', cn: '闪电', cat: 'other' },
+  { name: 'auto_awesome', cn: '魔法', cat: 'other' },
+  { name: 'psychology', cn: '心理', cat: 'other' },
+  { name: 'lightbulb', cn: '灯泡', cat: 'other' },
+  { name: 'code', cn: '代码', cat: 'other' },
+  { name: 'school', cn: '学校', cat: 'other' },
+  { name: 'health_and_safety', cn: '健康', cat: 'other' },
+  { name: 'local_hospital', cn: '医院', cat: 'other' },
+  { name: 'family_restroom', cn: '家庭', cat: 'other' },
+  { name: 'elderly', cn: '老人', cat: 'other' },
+];
+
+function getFilteredIcons() {
+  var list = ICON_LIBRARY;
+  if (currentCat !== 'all') {
+    list = list.filter(function (i) { return i.cat === currentCat; });
+  }
+  if (searchQuery) {
+    var q = searchQuery.toLowerCase();
+    list = list.filter(function (i) {
+      return i.name.toLowerCase().indexOf(q) !== -1 || i.cn.indexOf(q) !== -1;
+    });
+  }
+  return list;
+}
+
+function renderIconGrid() {
+  var grid = document.getElementById('iconGrid');
+  var icons = getFilteredIcons();
+  if (!icons.length) {
+    grid.innerHTML = '<div class="text-center py-8 text-on-surface-variant font-body-sm">未找到匹配的图标</div>';
+    return;
+  }
+  var cols = window.innerWidth < 640 ? 'grid-cols-4' : 'grid-cols-6';
+  grid.className = 'max-h-72 overflow-y-auto border border-outline-variant rounded-lg bg-surface-container-lowest p-3 grid ' + cols + ' gap-2';
+  grid.innerHTML = icons.map(function (ic) {
+    var active = ic.name === selectedIcon;
+    return '<button class="flex flex-col items-center gap-1 p-2 rounded-lg border transition-all ' +
+      (active ? 'border-primary bg-primary-container text-on-primary-container' : 'border-transparent bg-surface hover:bg-surface-container-high text-on-surface-variant') +
+      '" type="button" data-icon="' + ic.name + '">' +
+      '<span class="material-symbols-outlined text-[28px]">' + ic.name + '</span>' +
+      '<span class="text-[10px] leading-tight text-center whitespace-nowrap overflow-hidden text-ellipsis w-full">' + ic.cn + '</span></button>';
+  }).join('');
+  grid.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); selectIcon(b); });
+  });
+  document.getElementById('iconHint').innerHTML = '已选择：<span class="font-medium text-primary">' + selectedIcon + '</span>';
+}
+
+function selectIcon(btn) {
+  selectedIcon = btn.getAttribute('data-icon');
+  renderIconGrid();
+}
+
+// ====== 初始化图标选择 ======
+function initIcons() {
+  renderIconGrid();
+
+  // 搜索
+  var searchInput = document.getElementById('iconSearch');
+  searchInput.addEventListener('input', function () {
+    searchQuery = this.value.trim();
+    renderIconGrid();
+  });
+
+  // 分类
+  document.getElementById('iconCats').querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      currentCat = b.getAttribute('data-cat');
+      // 更新分类按钮样式
+      document.getElementById('iconCats').querySelectorAll('button').forEach(function (bb) {
+        bb.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors';
+      });
+      b.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-primary text-on-primary transition-colors';
+      renderIconGrid();
+    });
+  });
+}
+
+// ====== 初始化 TinyMCE 富文本编辑器 ======
+function initEditor() {
+  tinymce.init({
+    selector: '#richEditor',
+    language: 'zh_CN',
+    height: 450,
+    plugins: [
+      'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+      'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+      'insertdatetime', 'media', 'table', 'wordcount', 'codesample', 'emoticons'
+    ],
+    toolbar: [
+      'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor',
+      'alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media table | removeformat code fullscreen'
+    ],
+    fontsize_formats: '12px 14px 16px 18px 20px 24px 28px 32px 36px 40px 48px',
+    font_family_formats: '宋体="宋体";微软雅黑="微软雅黑";黑体="黑体";Arial=arial,helvetica,sans-serif',
+    menubar: 'file edit view insert format tools table',
+    placeholder: '请输入服务详细介绍，支持图文混排...',
+    skin: 'oxide',
+    content_css: 'default',
+    image_advtab: true,
+    paste_data_images: true,
+    // 图片上传：转为 base64 内嵌（如需配置真实上传接口，可在此处添加 images_upload_handler）
+    images_upload_base_path: ''
+  });
+}
+
+// ====== 表单提交 ======
+function api(path, opts) {
+  return fetch(API_BASE + path, opts).then(function (r) { return r.json(); });
+}
+
+function getEditorContent() {
+  return tinymce.activeEditor.getContent() || '';
+}
+
+function setEditorContent(html) {
+  tinymce.activeEditor.setContent(html || '');
+}
+
+function submitForm() {
+  var title = document.getElementById('serviceTitle').value.trim();
+  if (!title) { alert('请输入服务标题'); return; }
+
+  var content = getEditorContent();
+  var payload = {
+    title: title,
+    subtitle: document.getElementById('serviceSubtitle').value.trim(),
+    desc: content ? String(content).replace(/<[^>]*>/g, '').substring(0, 80) : title,
+    detail: content || '',
+    icon: selectedIcon,
+    status: document.getElementById('serviceStatus').checked ? 1 : 0
+  };
+
+  var p = editId
+    ? api('/api/services/' + editId, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) })
+    : api('/api/services', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitText').textContent = '保存中...';
+
+  p.then(function (res) {
+    if (res.code !== 0) { alert(res.message || '保存失败'); resetBtn(); return; }
+    alert(editId ? '更新成功！' : '新增成功！');
+    window.location.href = 'code.html';
+  }).catch(function () { alert('无法连接服务器，请确认后端已启动'); resetBtn(); });
+}
+
+function resetBtn() {
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('submitText').textContent = editId ? '更新服务' : '保存服务';
+}
+
+// ====== 编辑模式加载 ======
+function loadEditData() {
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get('id');
+  if (!id) return;
+
+  editId = parseInt(id);
+  document.getElementById('pageTitle').textContent = '编辑服务';
+  document.getElementById('submitText').textContent = '更新服务';
+
+  api('/api/services').then(function (res) {
+    if (res.code !== 0) return;
+    var s = (res.data || []).find(function (x) { return x.id === editId; });
+    if (!s) return;
+    document.getElementById('serviceTitle').value = s.title;
+    document.getElementById('serviceSubtitle').value = s.subtitle || '';
+    document.getElementById('serviceStatus').checked = !!s.status;
+    var target = document.querySelector('#iconGrid button[data-icon="' + s.icon + '"]');
+    if (target) selectIcon(target);
+    // 等待 TinyMCE 初始化完成后再填充内容
+    setTimeout(function () { setEditorContent(s.detail || ''); }, 500);
+  });
+}
+
+initIcons();
+initEditor();
+loadEditData();
+
+// 在 http 服务器模式下，把 code.html 链接自动修正为 /admin
+if (location.protocol !== 'file:') {
+  var back = document.getElementById('backLink');
+  var cancel = document.getElementById('cancelBtn');
+  if (back) back.href = '/admin';
+  if (cancel) cancel.href = '/admin';
+  // 同时修正 submitForm 里的跳转
+  var _origSubmitForm = submitForm;
+  window.submitForm = function () {
+    var title = document.getElementById('serviceTitle').value.trim();
+    if (!title) { alert('请输入服务标题'); return; }
+    var content = getEditorContent();
+    var payload = {
+      title: title,
+      subtitle: document.getElementById('serviceSubtitle').value.trim(),
+      desc: content ? String(content).replace(/<[^>]*>/g, '').substring(0, 80) : title,
+      detail: content || '',
+      icon: selectedIcon,
+      status: document.getElementById('serviceStatus').checked ? 1 : 0
+    };
+    var p = editId
+      ? api('/api/services/' + editId, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) })
+      : api('/api/services', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitText').textContent = '保存中...';
+    p.then(function (res) {
+      if (res.code !== 0) { alert(res.message || '保存失败'); resetBtn(); return; }
+      alert(editId ? '更新成功！' : '新增成功！');
+      window.location.href = '/admin';
+    }).catch(function () { alert('无法连接服务器，请确认后端已启动'); resetBtn(); });
+  };
+}
+</script>
+</body>
+</html>
