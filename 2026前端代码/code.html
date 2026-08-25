@@ -1,361 +1,103 @@
-<!DOCTYPE html><html class="light" lang="zh-CN" style=""><head>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>泳今金融 - 实力贷款平台</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Inter:wght@400&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "outline": "#737686",
-                        "tertiary-fixed": "#ffdfa0",
-                        "on-primary-fixed-variant": "#003ea8",
-                        "inverse-primary": "#b4c5ff",
-                        "on-secondary-container": "#007237",
-                        "secondary-fixed-dim": "#59df84",
-                        "on-tertiary-fixed": "#261a00",
-                        "error-container": "#ffdad6",
-                        "on-secondary": "#ffffff",
-                        "inverse-surface": "#27313f",
-                        "on-error": "#ffffff",
-                        "primary-fixed-dim": "#b4c5ff",
-                        "on-secondary-fixed-variant": "#005226",
-                        "on-tertiary": "#ffffff",
-                        "outline-variant": "#c3c6d7",
-                        "background": "#f8f9ff",
-                        "surface-container-highest": "#d9e3f6",
-                        "on-secondary-fixed": "#00210b",
-                        "on-primary-container": "#cbd6ff",
-                        "error": "#ba1a1a",
-                        "surface-dim": "#d0dbed",
-                        "secondary-fixed": "#77fc9d",
-                        "surface": "#f8f9ff",
-                        "on-surface": "#121c2a",
-                        "tertiary": "#5a4200",
-                        "secondary-container": "#74fa9b",
-                        "surface-container": "#e6eeff",
-                        "surface-container-low": "#eff4ff",
-                        "surface-variant": "#d9e3f6",
-                        "surface-bright": "#f8f9ff",
-                        "surface-container-lowest": "#ffffff",
-                        "on-primary-fixed": "#00174b",
-                        "on-error-container": "#93000a",
-                        "on-surface-variant": "#434654",
-                        "secondary": "#006d34",
-                        "on-background": "#121c2a",
-                        "tertiary-container": "#785800",
-                        "tertiary-fixed-dim": "#fbbc00",
-                        "on-tertiary-fixed-variant": "#5c4300",
-                        "surface-tint": "#0353da",
-                        "on-tertiary-container": "#ffd06d",
-                        "primary": "#003da6",
-                        "on-primary": "#ffffff",
-                        "inverse-on-surface": "#eaf1ff",
-                        "primary-container": "#0052d9",
-                        "primary-fixed": "#dbe1ff",
-                        "surface-container-high": "#dee9fc"
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    spacing: {
-                        "unit-md": "16px",
-                        "unit-lg": "32px",
-                        "unit-sm": "8px",
-                        "gutter": "24px",
-                        "unit-xs": "4px",
-                        "margin-mobile": "20px",
-                        "margin-desktop": "64px",
-                        "container-max": "1280px",
-                        "unit-xl": "64px"
-                    },
-                    fontFamily: {
-                        "body-lg": ["Inter"],
-                        "headline-lg-mobile": ["Manrope"],
-                        "body-sm": ["Inter"],
-                        "label-sm": ["Hanken Grotesk"],
-                        "headline-lg": ["Manrope"],
-                        "headline-md": ["Manrope"],
-                        "body-md": ["Inter"],
-                        "headline-xl": ["Manrope"],
-                        "label-md": ["Hanken Grotesk"]
-                    },
-                    fontSize: {
-                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
-                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
-                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
-                        "label-sm": ["12px", { lineHeight: "14px", fontWeight: "500" }],
-                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
-                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
-                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
-                        "headline-xl": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
-                        "label-md": ["14px", { lineHeight: "16px", fontWeight: "600" }]
-                    }
-                }
-            }
-        }
-    </script>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .material-symbols-outlined.fill {
-            font-variation-settings: 'FILL' 1;
-        }
-        .hero-gradient {
-            background: linear-gradient(135deg, #003da6 0%, #0052d9 100%);
-        }
-    </style>
+  .svc-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    text-align: center;
+    color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1.5rem 1rem;
+    min-height: 200px;
+    box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+  }
+  .svc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(102,126,234,0.45);
+  }
+  .svc-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    margin-bottom: 0.75rem;
+    flex-shrink: 0;
+  }
+  .svc-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+</style>
 </head>
-<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
-<!-- TopNavBar -->
-<header class="bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none sticky top-0 z-50">
-<div class="flex justify-between items-center h-16 md:h-20 w-full px-4 md:px-margin-desktop max-w-container-max mx-auto">
-<div class="flex items-center gap-gutter">
-<button id="menuBtn" class="md:hidden p-2 -ml-2 text-primary">
-    <span class="material-symbols-outlined text-2xl">menu</span>
-</button>
-<div class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">闽商普惠</div>
-</div>
-<div class="hidden md:flex items-center gap-unit-lg">
-    <a href="#services" class="text-body-sm text-on-surface-variant hover:text-primary transition-colors">服务范围</a>
-    <a href="#process" class="text-body-sm text-on-surface-variant hover:text-primary transition-colors">借款流程</a>
-    <a href="#advantages" class="text-body-sm text-on-surface-variant hover:text-primary transition-colors">泳今优势</a>
-    <a href="tel:400-920-0868" class="bg-primary text-on-primary font-label-md px-unit-md py-unit-sm rounded-lg hover:bg-primary-container transition-colors">
-        <span class="material-symbols-outlined text-[16px] inline-block align-middle mr-1">call</span>400-920-0868
-    </a>
-</div>
-</div>
-</header>
-<!-- Mobile Menu Overlay -->
-<div id="mobileMenu" class="fixed inset-0 bg-surface-container-lowest z-[60] hidden flex-col">
-    <div class="flex items-center justify-between p-4 border-b border-outline-variant">
-        <span class="text-headline-md font-headline-md font-bold text-primary">闽商普惠</span>
-        <button id="closeMenu" class="p-2 text-on-surface-variant"><span class="material-symbols-outlined text-2xl">close</span></button>
-    </div>
-    <nav class="flex flex-col p-6 gap-unit-lg">
-        <a href="#services" class="menu-link text-headline-md text-on-surface">服务范围</a>
-        <a href="#process" class="menu-link text-headline-md text-on-surface">借款流程</a>
-        <a href="#advantages" class="menu-link text-headline-md text-on-surface">泳今优势</a>
-        <a href="tel:400-920-0868" class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-md px-unit-md py-unit-md rounded-lg mt-unit-md justify-center">
-            <span class="material-symbols-outlined">call</span>400-920-0868
-        </a>
-    </nav>
-</div>
-<main>
-<!-- Hero Section -->
-<section class="hero-gradient text-on-primary py-12 md:py-unit-xl relative overflow-hidden">
-<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.4) 0%, transparent 50%);"></div>
-<div class="max-w-container-max mx-auto px-4 md:px-margin-desktop relative z-10 flex flex-col md:flex-row items-center gap-unit-lg">
-<div class="flex-1 space-y-unit-md text-center md:text-left">
-<div class="inline-block bg-tertiary-fixed-dim text-on-tertiary-fixed px-unit-sm py-unit-xs rounded font-label-sm text-label-sm font-bold">泳今金融，实力贷款平台</div>
-<h1 class="font-headline-lg-mobile md:font-headline-xl text-headline-lg-mobile md:text-headline-xl">资金问题可大可小<br>找大平台更好解决</h1>
-<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-primary-fixed">办理资金业务 10万 -- 3000万，随借随还，当天可拿钱</p>
-<div class="pt-unit-sm">
-<p class="font-label-md text-label-md text-inverse-primary flex items-center justify-center md:justify-start gap-2">
-<span class="material-symbols-outlined text-tertiary-fixed-dim">verified</span>
-                            我们郑重承诺：贷款不成功，不收费！
-                        </p>
-</div>
-</div>
-<div class="flex-1 hidden md:block relative h-[400px]">
-<img class="object-cover w-full h-full rounded-xl shadow-lg border-2 border-surface-container-highest/20" data-alt="A professional young asian businesswoman smiling warmly while holding a tablet displaying financial charts, set against a clean studio backdrop with subtle blue lighting, representing trust and modern corporate finance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2jxiC2R4E8lOHQxtNZu-4tAgz8THCGx38hFJNf0PvHyKwmMjrHeI8f4YNbfcpr5SE-ATlAePsDnVWG5jSExpVt2vrb16BZNoshFgEAa99iut-YdDkzldQXCIwxn9MptRWuKxbFY0v_nYFm2QqjjgfVlr66JcMvJ49s3VKvG4wuDPTWyaaBcXpmHF9dXmG-FzOgPO4YgVO9frOZyAbxDf0sWNDq77FxCjX1e21gKik4YrGefOwuielfg">
-</div>
-</div>
-</section>
-<!-- Service Range -->
-<section id="services" class="py-unit-xl bg-surface-container-lowest">
-<div class="max-w-container-max mx-auto px-4 md:px-margin-desktop">
-<div class="text-center mb-unit-lg">
-<h2 class="font-headline-lg text-headline-lg text-on-surface">我们的服务范围</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-unit-xs">泳今主要业务范围</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter" id="serviceGrid"></div>
-</section>
-<!-- Loan Process -->
-<section class="py-unit-xl bg-surface">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<div class="text-center mb-unit-lg">
-<h2 class="font-headline-lg text-headline-lg text-on-surface">借款流程</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-unit-xs">介绍我们的借款流程</p>
-</div>
-<div class="flex flex-col md:flex-row items-start relative justify-center gap-unit-md">
-<!-- Connecting Line for Desktop -->
-<div class="hidden md:block absolute top-10 left-0 right-0 h-px bg-primary/20 -z-10 mx-auto w-3/4" style="top: 40px; background-image: radial-gradient(circle, rgb(0, 61, 166) 10%, transparent 10%); background-size: 8px 1px; background-repeat: repeat-x; background-color: transparent;"></div>
-<div class="flex flex-col items-center bg-surface p-unit-md z-10 w-full md:w-auto"><div class="w-20 h-20 rounded-full flex items-center justify-center mb-unit-sm"><span class="material-symbols-outlined text-primary text-4xl">edit_document</span></div><h4 class="font-headline-md text-on-surface text-body-lg font-bold">1. 线上申请</h4><p class="font-body-sm text-on-surface-variant mt-unit-xs">全流程在线极速申请</p></div>
-<div class="flex flex-col items-center bg-surface p-unit-md z-10 w-full md:w-auto mt-unit-sm md:mt-0"><div class="w-20 h-20 rounded-full flex items-center justify-center mb-unit-sm"><span class="material-symbols-outlined text-primary text-4xl">demography</span></div><h4 class="font-headline-md text-on-surface text-body-lg font-bold">2. 填写资料</h4><p class="font-body-sm text-on-surface-variant mt-unit-xs">仅需身份证银行卡即可</p></div>
-<div class="flex flex-col items-center bg-surface p-unit-md z-10 w-full md:w-auto mt-unit-sm md:mt-0"><div class="w-20 h-20 rounded-full flex items-center justify-center mb-unit-sm"><span class="material-symbols-outlined text-primary text-4xl">account_balance_wallet</span></div><h4 class="font-headline-md text-on-surface text-body-lg font-bold">3. 获得额度</h4><p class="font-body-sm text-on-surface-variant mt-unit-xs">最快30秒审批出额度</p></div>
-<div class="flex flex-col items-center bg-surface p-unit-md z-10 w-full md:w-auto mt-unit-sm md:mt-0"><div class="w-20 h-20 rounded-full flex items-center justify-center mb-unit-sm"><span class="material-symbols-outlined text-primary text-4xl">monetization_on</span></div><h4 class="font-headline-md text-on-surface text-body-lg font-bold">4. 实时到账</h4><p class="font-body-sm text-on-surface-variant mt-unit-xs">最快3分钟资金到账</p></div>
-</div>
-</div>
-</section>
-<!-- Advantages -->
-<section class="py-unit-xl bg-surface-container-lowest">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<div class="text-center mb-unit-lg">
-<h2 class="font-headline-lg text-headline-lg text-on-surface">泳今优势</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-unit-xs">介绍我们泳今的优势</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter"><div class="bg-surface p-unit-lg rounded-xl border border-outline-variant hover:shadow-md transition-all group flex flex-col items-start text-left relative overflow-hidden"><div class="flex flex-col mb-unit-sm"><h3 class="font-headline-md text-headline-md">更简单</h3><p class="font-body-sm text-on-surface-variant">只需三步，搞定贷款</p></div><div class="absolute bottom-4 right-4 w-12 h-12 bg-primary-container/10 text-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">rocket_launch</span></div></div><div class="bg-surface p-unit-lg rounded-xl border border-outline-variant hover:shadow-md transition-all group flex flex-col items-start text-left relative overflow-hidden"><div class="flex flex-col mb-unit-sm"><h3 class="font-headline-md text-headline-md">更低息</h3><p class="font-body-sm text-on-surface-variant">自动匹配低息产品，利息低至0.1%</p></div><div class="absolute bottom-4 right-4 w-12 h-12 bg-secondary-container/10 text-on-secondary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">savings</span></div></div><div class="bg-surface p-unit-lg rounded-xl border border-outline-variant hover:shadow-md transition-all group flex flex-col items-start text-left relative overflow-hidden"><div class="flex flex-col mb-unit-sm"><h3 class="font-headline-md text-headline-md">放款快</h3><p class="font-body-sm text-on-surface-variant">放款快至1天，闪电借贷，拒绝等待</p></div><div class="absolute bottom-4 right-4 w-12 h-12 bg-tertiary-fixed/20 text-on-tertiary-fixed-variant rounded-full flex items-center justify-center group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">bolt</span></div></div><div class="bg-surface p-unit-lg rounded-xl border border-outline-variant hover:shadow-md transition-all group flex flex-col items-start text-left relative overflow-hidden"><div class="flex flex-col mb-unit-sm"><h3 class="font-headline-md text-headline-md">额度高</h3><p class="font-body-sm text-on-surface-variant">个人可达500万，企业可达3000万</p></div><div class="absolute bottom-4 right-4 w-12 h-12 bg-primary-fixed/20 text-on-primary-fixed-variant rounded-full flex items-center justify-center group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">currency_yuan</span></div></div><div class="bg-surface p-unit-lg rounded-xl border border-outline-variant hover:shadow-md transition-all group flex flex-col items-start text-left relative overflow-hidden"><div class="flex flex-col mb-unit-sm"><h3 class="font-headline-md text-headline-md">产品多</h3><p class="font-body-sm text-on-surface-variant">7000+银行及信贷机构，给你多种选择</p></div><div class="absolute bottom-4 right-4 w-12 h-12 bg-primary-container/10 text-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">groups</span></div></div><div class="bg-surface p-unit-lg rounded-xl border border-outline-variant hover:shadow-md transition-all group flex flex-col items-start text-left relative overflow-hidden"><div class="flex flex-col mb-unit-sm"><h3 class="font-headline-md text-headline-md">更正规</h3><p class="font-body-sm text-on-surface-variant">中国正规的信贷分发和服务平台，给您专业保障</p></div><div class="absolute bottom-4 right-4 w-12 h-12 bg-secondary-container/10 text-on-secondary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">verified_user</span></div></div></div>
-</div>
-</section>
-<!-- Partners -->
-<section class="py-unit-xl bg-surface">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<div class="text-center mb-unit-lg">
-<h2 class="font-headline-lg text-headline-lg text-on-surface">品质保障</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-unit-xs">银行驻点，与20家银行战略合作</p>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-unit-lg">
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">中国银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">中国工商银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">交通银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">中国民生银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">上海浦东发展银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">招商银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">兴业银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">北京银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">中国建设银行</span>
-  </div>
-  <div class="flex items-center justify-center p-unit-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm hover:shadow-md transition-all">
-    <span class="font-label-md text-on-surface">中信银行</span>
-  </div>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="bg-inverse-surface dark:bg-surface-container-lowest">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter py-unit-xl px-margin-desktop max-w-container-max mx-auto text-on-primary-fixed dark:text-primary">
-<div>
-<h4 class="text-headline-md font-headline-md text-surface-container-lowest dark:text-primary mb-unit-md">关于我们</h4>
-<p class="text-body-sm font-body-sm text-surface-variant dark:text-on-surface-variant">上海泳今金融信息服务有限公司专注于房产抵押贷款、汽车抵押贷款、个人消费类贷款、企业经营性贷款等全面的金融贷款服务。为广大用户提供专业、便利的金融咨询服务，打造一站式金融服务平台！！</p>
-</div>
-<div>
-<h4 class="text-headline-md font-headline-md text-surface-container-lowest dark:text-primary mb-unit-md">服务范围</h4>
-<ul class="space-y-unit-xs">
-<li class=""><a class="text-surface-variant dark:text-on-surface-variant hover:text-tertiary-fixed dark:hover:text-tertiary underline transition-all text-label-sm font-label-sm" href="#">信用卡申请</a></li>
-<li class=""><a class="text-surface-variant dark:text-on-surface-variant hover:text-tertiary-fixed dark:hover:text-tertiary underline transition-all text-label-sm font-label-sm" href="#">卡额在线支付</a></li>
-<li class=""><a class="text-surface-variant dark:text-on-surface-variant hover:text-tertiary-fixed dark:hover:text-tertiary underline transition-all text-label-sm font-label-sm" href="#">汽车无抵押贷款</a></li>
-<li class=""><a class="text-surface-variant dark:text-on-surface-variant hover:text-tertiary-fixed dark:hover:text-tertiary underline transition-all text-label-sm font-label-sm" href="#">企业开票流水贷</a></li>
-</ul>
-</div>
-<div>
-<h4 class="text-headline-md font-headline-md text-surface-container-lowest dark:text-primary mb-unit-md">泳今金融</h4>
-<p class="text-body-sm font-body-sm text-surface-variant dark:text-on-surface-variant mb-unit-sm">地址：上海虹口区曲阳路898号复城国际607-608室</p>
-<div class="w-24 h-24 bg-surface-container-lowest p-2 rounded">
-<img class="w-full h-full object-contain" data-alt="A clean, high-contrast QR code graphic designed for easy scanning, centered on a white background with subtle rounded corners, representing modern digital connectivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKspAhnACIllFrRA0hDSdb6rNIJG7h6er1bYuciftMu9vC_yUTxYmpV7qm8y0be1r7UOLnaLlnfQW_4bE6jLEXtw8y2eRO9sX32tqLF0a1EfNSvQDvuhk_RwRviVNwxEm-st5i6vUmua0RYvTH170cM-CpPf0XEgIosbrLdtjMoAIjbV7v_LIMcTmbsjuKXqCU4lPXPJeQszh8kWZ3cPp87VIWGmNZD6Mz8_nBzqvA0_CNjoKVNVRmuQ">
-</div>
-</div>
-<div>
-<h4 class="text-headline-md font-headline-md text-surface-container-lowest dark:text-primary mb-unit-md">联系方式</h4>
-<p class="text-tertiary-fixed text-headline-md font-bold font-headline-md mt-unit-sm">400-920-0868</p>
-</div>
-</div>
-<div class="border-t border-outline-variant/20 py-unit-sm text-center">
-<p class="text-body-sm font-body-sm text-surface-variant dark:text-on-surface-variant">Copyright © 2002-2019 泳今金融. All Rights Reserved 工信部备案号: 沪ICP备17021928号-1 技术支持：泳今科技</p>
-</div>
-</footer>
+<body class="antialiased bg-white">
 
+<!-- 顶部整图 -->
+<section class="w-full">
+  <img src="assets/old-hero.png" class="w-full h-auto" alt="泳今金融 实力贷款平台">
+</section>
 
+<!-- 我们的服务范围（活代码，无标题，加高） -->
+<section id="services" class="bg-gradient-to-b from-white via-gray-50 to-white py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <!-- 动态卡片网格 -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="serviceGrid"></div>
+  </div>
+</section>
+
+<!-- 底部整图（贷款流程 + 泳今优势 + 品质保障 + 页脚） -->
+<section class="w-full">
+  <img src="assets/old-bottom.png" class="w-full h-auto" alt="泳今金融底部">
+</section>
 
 <script>
-// ====== 服务范围数据：从后端 API 加载，失败时回退默认数据 ======
 (function () {
-    var API_BASE = (location.protocol === 'file:') ? 'http://localhost:3000' : '';
-    var FALLBACK = [
-        { icon: 'credit_card', title: '信用卡申请', subtitle: '快速办理，额度高' },
-        { icon: 'payments', title: '在线支付', subtitle: '安全便捷，实时到账' },
-        { icon: 'directions_car', title: '汽车贷款', subtitle: '无抵押，手续简便' },
-        { icon: 'store', title: '企业贷款', subtitle: '助力企业，资金周转' }
-    ];
-    var COLOR_SETS = [
-        'bg-primary-container text-on-primary-container',
-        'bg-secondary-container text-on-secondary-container',
-        'bg-tertiary-fixed text-on-tertiary-fixed',
-        'bg-primary-fixed text-on-primary-fixed'
-    ];
-
-    function esc(t) {
-        return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
-            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-        });
+  var API_BASE = location.protocol === 'file:' ? 'http://localhost:3000' : '';
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function render(list) {
+    document.getElementById('serviceGrid').innerHTML = list.map(function (s) {
+      var iconHtml;
+      if (s.icon && String(s.icon).startsWith('data:image')) {
+        iconHtml = '<img src="' + s.icon + '" class="w-full h-full object-contain" style="max-height:48px;">';
+      } else {
+        iconHtml = '<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>';
+      }
+      return '<a href="service-detail.html?id=' + s.id + '" class="svc-card">' +
+        '<div class="svc-icon">' + iconHtml + '</div>' +
+        '<div class="svc-title">' + esc(s.title) + '</div>' +
+        '</a>';
+    }).join('');
+  }
+  fetch(API_BASE + '/api/services').then(function (r) { return r.json(); }).then(function (res) {
+    if (res.code === 0) {
+      var list = (res.data || []).filter(function (s) { return s.status; });
+      if (!list.length) list = [
+        { icon: 'credit_card', title: '信用卡申请', subtitle: '快速办理，额度高', id: 1 },
+        { icon: 'payments', title: '在线支付', subtitle: '安全便捷，实时到账', id: 2 },
+        { icon: 'directions_car', title: '汽车贷款', subtitle: '无抵押，手续简便', id: 3 },
+        { icon: 'store', title: '企业贷款', subtitle: '助力企业，资金周转', id: 4 }
+      ];
+      render(list);
     }
-
-    function render(list) {
-        var grid = document.getElementById('serviceGrid');
-        grid.innerHTML = list.map(function (s, i) {
-            var color = COLOR_SETS[i % COLOR_SETS.length];
-            return '<a href="service-detail.html?id=' + s.id + '" class="bg-surface p-unit-lg rounded-xl border border-outline-variant hover:shadow-md hover:border-primary/40 transition-all group flex flex-col items-center text-center cursor-pointer no-underline block">' +
-                '<div class="w-16 h-16 ' + color + ' rounded-full flex items-center justify-center mb-unit-md group-hover:scale-110 transition-transform">' +
-                '<span class="material-symbols-outlined text-3xl">' + esc(s.icon) + '</span></div>' +
-                '<h3 class="font-headline-md text-headline-md mb-unit-sm text-on-surface">' + esc(s.title) + '</h3>' +
-                (s.subtitle ? '<p class="font-body-sm text-body-sm text-on-surface-variant mb-unit-xs">' + esc(s.subtitle) + '</p>' : '') +
-                '<p class="font-body-sm text-body-sm text-on-surface-variant">' + esc(s.desc) + '</p></a>';
-        }).join('');
-    }
-
-    fetch(API_BASE + '/api/services')
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
-            if (res.code === 0) {
-                var list = (res.data || []).filter(function (s) { return s.status; });
-                render(list.length ? list : FALLBACK);
-            } else { render(FALLBACK); }
-        })
-        .catch(function () { render(FALLBACK); });
-})();
-
-// ====== 移动端汉堡菜单 ======
-(function () {
-    var menu = document.getElementById('mobileMenu');
-    var menuBtn = document.getElementById('menuBtn');
-    var closeBtn = document.getElementById('closeMenu');
-    if (menu && menuBtn && closeBtn) {
-        menuBtn.addEventListener('click', function () {
-            menu.classList.remove('hidden');
-            menu.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        });
-        closeBtn.addEventListener('click', function () {
-            menu.classList.add('hidden');
-            menu.classList.remove('flex');
-            document.body.style.overflow = '';
-        });
-        menu.querySelectorAll('.menu-link').forEach(function (link) {
-            link.addEventListener('click', function () {
-                menu.classList.add('hidden');
-                menu.classList.remove('flex');
-                document.body.style.overflow = '';
-            });
-        });
-    }
+  }).catch(function () {});
 })();
 </script>
-
-</body></html>
+</body>
+</html>

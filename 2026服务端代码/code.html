@@ -318,7 +318,9 @@ function renderTable(list) {
     } else {
         tb.innerHTML = list.map(function (s) {
             return '<tr class="hover:bg-surface-container-low transition-colors group">' +
-                '<td class="py-4 px-6"><span class="material-symbols-outlined text-primary">' + esc(s.icon) + '</span></td>' +
+                (s.icon && String(s.icon).startsWith('data:image')
+                  ? '<td class="py-4 px-6"><img src="' + esc(s.icon) + '" class="h-12 w-auto object-contain rounded"></td>'
+                  : '<td class="py-4 px-6"><span class="material-symbols-outlined text-primary">' + esc(s.icon) + '</span></td>') +
                 '<td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">' + esc(s.title) + '</p></td>' +
                 '<td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface-variant">' + esc(s.subtitle || '') + '</p></td>' +
                 '<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">' + esc(s.created_at) + '</td>' +

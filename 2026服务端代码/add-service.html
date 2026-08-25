@@ -140,29 +140,25 @@ tinymce.addI18n("zh_CN",{"#":"#","A - acute":"A - 高音","A - circumflex":"A - 
             <label class="font-label-md text-label-md text-on-surface">副标题</label>
             <input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow placeholder-on-surface-variant/50" placeholder="例如：快速办理，额度高" type="text" id="serviceSubtitle">
           </div>
-          <!-- Icon Library -->
+          <!-- 上传图标 -->
           <div class="flex flex-col gap-2">
-            <label class="font-label-md text-label-md text-on-surface">选择图标</label>
-            <!-- Search -->
-            <div class="relative">
-              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]">search</span>
-              <input id="iconSearch" class="w-full pl-9 pr-4 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" placeholder="搜索图标名称（如：信用卡、贷款、汽车）" type="text">
+            <label class="font-label-md text-label-md text-on-surface">上传图标</label>
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0">
+                <input type="file" id="iconUpload" accept="image/*" class="hidden">
+                <label for="iconUpload" class="w-28 h-28 flex items-center justify-center border-2 border-dashed border-outline-variant rounded-xl cursor-pointer hover:border-primary transition-colors bg-surface-container-lowest" id="iconPreviewBox">
+                  <div id="iconPreview" class="flex flex-col items-center gap-1">
+                    <span class="material-symbols-outlined text-outline-variant text-[32px]">cloud_upload</span>
+                    <span class="text-xs text-on-surface-variant">点击上传</span>
+                  </div>
+                </label>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs text-on-surface-variant leading-relaxed">支持 PNG/JPG 格式，上传后卡片中显示完整图片</p>
+                <p class="text-xs text-on-surface-variant mt-1" id="iconFileName"></p>
+                <button type="button" id="iconClearBtn" class="text-xs text-primary mt-2 hidden">清除图片</button>
+              </div>
             </div>
-            <!-- Category Tabs -->
-            <div class="flex flex-wrap gap-1.5" id="iconCats">
-              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-primary text-on-primary transition-colors" data-cat="all" type="button">全部</button>
-              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="loan" type="button">贷款</button>
-              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="finance" type="button">金融</button>
-              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="business" type="button">商业</button>
-              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="security" type="button">安全</button>
-              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="life" type="button">生活</button>
-              <button class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" data-cat="other" type="button">其他</button>
-            </div>
-            <!-- Icon Grid -->
-            <div class="max-h-72 overflow-y-auto border border-outline-variant rounded-lg bg-surface-container-lowest p-3" id="iconGrid">
-              <!-- Dynamically rendered -->
-            </div>
-            <p class="text-xs text-on-surface-variant" id="iconHint">已选择：<span class="font-medium text-primary">payments</span></p>
           </div>
           <!-- Rich Text Editor -->
           <div class="flex flex-col gap-2">
@@ -195,151 +191,37 @@ tinymce.addI18n("zh_CN",{"#":"#","A - acute":"A - 高音","A - circumflex":"A - 
 </div>
 <script>
 var API_BASE = (location.protocol === 'file:') ? 'http://localhost:3000' : '';
-var selectedIcon = 'payments';
+var selectedIcon = ''; // now stores base64 or filename
 var editId = null;
-var currentCat = 'all';
-var searchQuery = '';
 
-// ====== 图标库（金融/商业/生活分类） ======
-var ICON_LIBRARY = [
-  // loan
-  { name: 'credit_card', cn: '信用卡', cat: 'loan' },
-  { name: 'payments', cn: '支付', cat: 'loan' },
-  { name: 'account_balance_wallet', cn: '钱包', cat: 'loan' },
-  { name: 'money', cn: '现金', cat: 'loan' },
-  { name: 'savings', cn: '储蓄', cat: 'loan' },
-  { name: 'attach_money', cn: '货币', cat: 'loan' },
-  { name: 'currency_exchange', cn: '兑换', cat: 'loan' },
-  { name: 'account_balance', cn: '银行', cat: 'loan' },
-  // finance
-  { name: 'trending_up', cn: '增长', cat: 'finance' },
-  { name: 'trending_down', cn: '下降', cat: 'finance' },
-  { name: 'show_chart', cn: '图表', cat: 'finance' },
-  { name: 'pie_chart', cn: '饼图', cat: 'finance' },
-  { name: 'bar_chart', cn: '柱状图', cat: 'finance' },
-  { name: 'monitoring', cn: '监控', cat: 'finance' },
-  { name: 'query_stats', cn: '统计', cat: 'finance' },
-  { name: 'stacked_line_chart', cn: '趋势线', cat: 'finance' },
-  { name: 'candlestick_chart', cn: 'K线图', cat: 'finance' },
-  { name: 'price_change', cn: '价格变动', cat: 'finance' },
-  // business
-  { name: 'store', cn: '商店', cat: 'business' },
-  { name: 'storefront', cn: '门店', cat: 'business' },
-  { name: 'business', cn: '企业', cat: 'business' },
-  { name: 'corporate_fare', cn: '公司', cat: 'business' },
-  { name: 'domain', cn: '域名', cat: 'business' },
-  { name: 'shopping_cart', cn: '购物车', cat: 'business' },
-  { name: 'inventory_2', cn: '库存', cat: 'business' },
-  { name: 'handshake', cn: '合作', cat: 'business' },
-  { name: 'diversity_3', cn: '团队', cat: 'business' },
-  { name: 'groups', cn: '团队2', cat: 'business' },
-  { name: 'work', cn: '工作', cat: 'business' },
-  { name: 'badge', cn: '徽章', cat: 'business' },
-  // security
-  { name: 'security', cn: '安全', cat: 'security' },
-  { name: 'verified_user', cn: '认证', cat: 'security' },
-  { name: 'shield', cn: '盾牌', cat: 'security' },
-  { name: 'key', cn: '密钥', cat: 'security' },
-  { name: 'fingerprint', cn: '指纹', cat: 'security' },
-  { name: 'lock', cn: '锁', cat: 'security' },
-  { name: 'admin_panel_settings', cn: '管理面板', cat: 'security' },
-  { name: 'policy', cn: '政策', cat: 'security' },
-  // life
-  { name: 'directions_car', cn: '汽车', cat: 'life' },
-  { name: 'real_estate_agent', cn: '房产', cat: 'life' },
-  { name: 'home_work', cn: '房屋', cat: 'life' },
-  { name: 'diamond', cn: '钻石', cat: 'life' },
-  { name: 'celebration', cn: '庆祝', cat: 'life' },
-  { name: 'emoji_events', cn: '奖牌', cat: 'life' },
-  { name: 'military_tech', cn: '军章', cat: 'life' },
-  { name: 'star', cn: '星级', cat: 'life' },
-  { name: 'favorite', cn: '收藏', cat: 'life' },
-  { name: 'local_fire_department', cn: '紧急', cat: 'life' },
-  // other
-  { name: 'rocket_launch', cn: '火箭', cat: 'other' },
-  { name: 'flight', cn: '飞行', cat: 'other' },
-  { name: 'language', cn: '语言', cat: 'other' },
-  { name: 'public', cn: '全球', cat: 'other' },
-  { name: 'support_agent', cn: '客服', cat: 'other' },
-  { name: 'headset_mic', cn: '客服2', cat: 'other' },
-  { name: 'calendar_month', cn: '日历', cat: 'other' },
-  { name: 'schedule', cn: '时间', cat: 'other' },
-  { name: 'bolt', cn: '闪电', cat: 'other' },
-  { name: 'auto_awesome', cn: '魔法', cat: 'other' },
-  { name: 'psychology', cn: '心理', cat: 'other' },
-  { name: 'lightbulb', cn: '灯泡', cat: 'other' },
-  { name: 'code', cn: '代码', cat: 'other' },
-  { name: 'school', cn: '学校', cat: 'other' },
-  { name: 'health_and_safety', cn: '健康', cat: 'other' },
-  { name: 'local_hospital', cn: '医院', cat: 'other' },
-  { name: 'family_restroom', cn: '家庭', cat: 'other' },
-  { name: 'elderly', cn: '老人', cat: 'other' },
-];
+// ====== 图片上传与预览 ======
+function initIconUpload() {
+  var input = document.getElementById('iconUpload');
+  var preview = document.getElementById('iconPreview');
+  var previewBox = document.getElementById('iconPreviewBox');
+  var fileNameEl = document.getElementById('iconFileName');
+  var clearBtn = document.getElementById('iconClearBtn');
 
-function getFilteredIcons() {
-  var list = ICON_LIBRARY;
-  if (currentCat !== 'all') {
-    list = list.filter(function (i) { return i.cat === currentCat; });
-  }
-  if (searchQuery) {
-    var q = searchQuery.toLowerCase();
-    list = list.filter(function (i) {
-      return i.name.toLowerCase().indexOf(q) !== -1 || i.cn.indexOf(q) !== -1;
-    });
-  }
-  return list;
-}
-
-function renderIconGrid() {
-  var grid = document.getElementById('iconGrid');
-  var icons = getFilteredIcons();
-  if (!icons.length) {
-    grid.innerHTML = '<div class="text-center py-8 text-on-surface-variant font-body-sm">未找到匹配的图标</div>';
-    return;
-  }
-  var cols = window.innerWidth < 640 ? 'grid-cols-4' : 'grid-cols-6';
-  grid.className = 'max-h-72 overflow-y-auto border border-outline-variant rounded-lg bg-surface-container-lowest p-3 grid ' + cols + ' gap-2';
-  grid.innerHTML = icons.map(function (ic) {
-    var active = ic.name === selectedIcon;
-    return '<button class="flex flex-col items-center gap-1 p-2 rounded-lg border transition-all ' +
-      (active ? 'border-primary bg-primary-container text-on-primary-container' : 'border-transparent bg-surface hover:bg-surface-container-high text-on-surface-variant') +
-      '" type="button" data-icon="' + ic.name + '">' +
-      '<span class="material-symbols-outlined text-[28px]">' + ic.name + '</span>' +
-      '<span class="text-[10px] leading-tight text-center whitespace-nowrap overflow-hidden text-ellipsis w-full">' + ic.cn + '</span></button>';
-  }).join('');
-  grid.querySelectorAll('button').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.preventDefault(); selectIcon(b); });
-  });
-  document.getElementById('iconHint').innerHTML = '已选择：<span class="font-medium text-primary">' + selectedIcon + '</span>';
-}
-
-function selectIcon(btn) {
-  selectedIcon = btn.getAttribute('data-icon');
-  renderIconGrid();
-}
-
-// ====== 初始化图标选择 ======
-function initIcons() {
-  renderIconGrid();
-
-  // 搜索
-  var searchInput = document.getElementById('iconSearch');
-  searchInput.addEventListener('input', function () {
-    searchQuery = this.value.trim();
-    renderIconGrid();
+  input.addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    fileNameEl.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      selectedIcon = ev.target.result; // base64 data URL
+      preview.innerHTML = '<img src="' + ev.target.result + '" class="w-full h-full object-contain rounded-lg" style="max-height:112px;">';
+      clearBtn.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
   });
 
-  // 分类
-  document.getElementById('iconCats').querySelectorAll('button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      currentCat = b.getAttribute('data-cat');
-      // 更新分类按钮样式
-      document.getElementById('iconCats').querySelectorAll('button').forEach(function (bb) {
-        bb.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors';
-      });
-      b.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-primary text-on-primary transition-colors';
-      renderIconGrid();
-    });
+  clearBtn.addEventListener('click', function () {
+    selectedIcon = '';
+    input.value = '';
+    fileNameEl.textContent = '';
+    preview.innerHTML = '<span class="material-symbols-outlined text-outline-variant text-[32px]">cloud_upload</span>' +
+      '<span class="text-xs text-on-surface-variant">点击上传</span>';
+    clearBtn.classList.add('hidden');
   });
 }
 
@@ -430,18 +312,23 @@ function loadEditData() {
   api('/api/services').then(function (res) {
     if (res.code !== 0) return;
     var s = (res.data || []).find(function (x) { return x.id === editId; });
-    if (!s) return;
-    document.getElementById('serviceTitle').value = s.title;
-    document.getElementById('serviceSubtitle').value = s.subtitle || '';
-    document.getElementById('serviceStatus').checked = !!s.status;
-    var target = document.querySelector('#iconGrid button[data-icon="' + s.icon + '"]');
-    if (target) selectIcon(target);
-    // 等待 TinyMCE 初始化完成后再填充内容
-    setTimeout(function () { setEditorContent(s.detail || ''); }, 500);
+  if (!s) return;
+  document.getElementById('serviceTitle').value = s.title;
+  document.getElementById('serviceSubtitle').value = s.subtitle || '';
+  document.getElementById('serviceStatus').checked = !!s.status;
+  // 如果有图标（base64），显示预览
+  if (s.icon && String(s.icon).startsWith('data:image')) {
+    selectedIcon = s.icon;
+    document.getElementById('iconPreview').innerHTML = '<img src="' + s.icon + '" class="w-full h-full object-contain rounded-lg" style="max-height:112px;">';
+    document.getElementById('iconClearBtn').classList.remove('hidden');
+    document.getElementById('iconFileName').textContent = '已上传图片';
+  }
+  // 等待 TinyMCE 初始化完成后再填充内容
+  setTimeout(function () { setEditorContent(s.detail || ''); }, 500);
   });
 }
 
-initIcons();
+initIconUpload();
 initEditor();
 loadEditData();
 
