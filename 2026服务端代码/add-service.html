@@ -316,13 +316,17 @@ function loadEditData() {
   document.getElementById('pageTitle').textContent = '编辑服务';
   document.getElementById('submitText').textContent = '更新服务';
 
-  api('/api/services').then(function (res) {
-    if (res.code !== 0) return;
-    var s = (res.data || []).find(function (x) { return x.id === editId; });
-  if (!s) return;
+  api('/api/services/' + editId).then(function (res) {
+    if (res.code !== 0 || !res.data) return;
+    var s = res.data;
   document.getElementById('serviceTitle').value = s.title;
-  // 如果有图标（base64），显示预览
+  // 如果有图标（base64 或上传路径），显示预览
   if (s.icon && String(s.icon).startsWith('data:image')) {
+    selectedIcon = s.icon;
+    document.getElementById('iconPreview').innerHTML = '<img src="' + s.icon + '" class="w-full h-full object-contain rounded-lg" style="max-height:112px;">';
+    document.getElementById('iconClearBtn').classList.remove('hidden');
+    document.getElementById('iconFileName').textContent = '已上传图片';
+  } else if (s.icon) {
     selectedIcon = s.icon;
     document.getElementById('iconPreview').innerHTML = '<img src="' + s.icon + '" class="w-full h-full object-contain rounded-lg" style="max-height:112px;">';
     document.getElementById('iconClearBtn').classList.remove('hidden');

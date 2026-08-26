@@ -59,6 +59,15 @@ function sendJson(res, status, obj) {
   res.end(body);
 }
 
+// ---------- 列表接口内存缓存 ----------
+let listCache = null;
+let listCacheTime = 0;
+const LIST_CACHE_TTL = 60 * 1000; // 1分钟服务端缓存
+function invalidateListCache() {
+  listCache = null;
+  listCacheTime = 0;
+}
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let raw = '';
@@ -194,10 +203,18 @@ async function handleApi(req, res, pathname) {
     // 列表
     if (req.method === 'GET' && pathname === '/api/services') {
       if (!pool) return sendJson(res, 200, { code: 0, data: [] });
+      // 内存缓存 1 分钟，减少数据库查询
+      const now = Date.now();
+      if (listCache && (now - listCacheTime) < LIST_CACHE_TTL) {
+        return sendJson(res, 200, listCache);
+      }
+      // 列表页不需要 detail 字段（富文本很大），只查摘要
       const [rows] = await pool.query(
-        'SELECT id, title, subtitle, `desc`, detail, icon, status, DATE_FORMAT(created_at,"%Y-%m-%d") as created_at FROM services ORDER BY id DESC'
+        'SELECT id, title, subtitle, `desc`, icon, status, DATE_FORMAT(created_at,"%Y-%m-%d") as created_at FROM services ORDER BY id DESC'
       );
-      return sendJson(res, 200, { code: 0, data: rows });
+      listCache = { code: 0, data: rows };
+      listCacheTime = Date.now();
+      return sendJson(res, 200, listCache);
     }
 
     // 新增
@@ -223,6 +240,7 @@ async function handleApi(req, res, pathname) {
         ]
       );
       const [newItem] = await pool.query('SELECT * FROM services WHERE id = ?', [result.insertId]);
+      invalidateListCache();
       return sendJson(res, 200, { code: 0, data: newItem[0], message: '添加成功' });
     }
 
@@ -258,6 +276,7 @@ async function handleApi(req, res, pathname) {
           );
         }
         const [updated] = await pool.query('SELECT * FROM services WHERE id = ?', [id]);
+        invalidateListCache();
         return sendJson(res, 200, { code: 0, data: updated[0], message: '更新成功' });
       }
 
@@ -265,6 +284,7 @@ async function handleApi(req, res, pathname) {
         const [existing] = await pool.query('SELECT id FROM services WHERE id = ?', [id]);
         if (!existing.length) return sendJson(res, 404, { code: 1, message: '服务不存在' });
         await pool.query('DELETE FROM services WHERE id = ?', [id]);
+        invalidateListCache();
         return sendJson(res, 200, { code: 0, message: '删除成功' });
       }
     }
