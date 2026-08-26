@@ -17,9 +17,12 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const mysql = require('mysql2/promise');
 
 const PORT = process.env.PORT || 3000;
+const UPLOAD_DIR = path.join(__dirname, 'uploads');
+if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 const FRONTEND_HTML = path.join(__dirname, '2026前端代码', 'code.html');
 const ADMIN_HTML = path.join(__dirname, '2026服务端代码', 'code.html');
 const ADD_SERVICE_HTML = path.join(__dirname, '2026服务端代码', 'add-service.html');
@@ -76,6 +79,44 @@ function serveHtml(res, file) {
   });
 }
 
+// ---------- 图片上传处理 ----------
+function handleUpload(req, res, boundary) {
+  const chunks = [];
+  req.on('data', chunk => chunks.push(chunk));
+  req.on('end', () => {
+    try {
+      const buf = Buffer.concat(chunks);
+      const text = buf.toString('binary');
+      // Find the file content between boundary headers
+      const headerEnd = text.indexOf('\r\n\r\n');
+      if (headerEnd === -1) return sendJson(res, 400, { code: 1, message: '文件格式错误' });
+      const bodyWithBoundary = text.substring(headerEnd + 4);
+      // Remove trailing boundary
+      const endIdx = bodyWithBoundary.lastIndexOf(boundary);
+      const fileData = bodyWithBoundary.substring(0, endIdx > 0 ? endIdx - 2 : undefined);
+      // Extract filename and content-type from headers
+      const headerSection = text.substring(0, headerEnd);
+      const filenameMatch = headerSection.match(/filename="([^"]+)"/);
+      const typeMatch = headerSection.match(/Content-Type:\s*(.+)/);
+      const contentType = typeMatch ? typeMatch[1].trim() : 'image/png';
+
+      const ext = path.extname(filenameMatch ? filenameMatch[1] : 'img.png') || '.png';
+      const filename = crypto.randomBytes(8).toString('hex') + ext;
+      const filepath = path.join(UPLOAD_DIR, filename);
+      fs.writeFileSync(filepath, fileData, 'binary');
+
+      const size = fs.statSync(filepath).size;
+      if (size > 5 * 1024 * 1024) {
+        fs.unlinkSync(filepath);
+        return sendJson(res, 400, { code: 1, message: '图片不能超过 5MB' });
+      }
+      return sendJson(res, 200, { code: 0, data: { url: '/uploads/' + filename } });
+    } catch (e) {
+      return sendJson(res, 500, { code: 1, message: '上传失败: ' + e.message });
+    }
+  });
+}
+
 // ---------- API ----------
 async function handleApi(req, res, pathname) {
   try {
@@ -101,6 +142,15 @@ async function handleApi(req, res, pathname) {
         'Set-Cookie': 'admin_auth=; Path=/; HttpOnly; Max-Age=0'
       });
       return res.end(JSON.stringify({ code: 0 }));
+    }
+
+    // 图片上传（multipart/form-data）
+    if (req.method === 'POST' && pathname === '/api/upload') {
+      const contentType = req.headers['content-type'] || '';
+      const boundaryMatch = contentType.match(/boundary=(.*)$/);
+      if (!boundaryMatch) return sendJson(res, 400, { code: 1, message: '请求格式错误' });
+      const boundary = '--' + boundaryMatch[1];
+      return handleUpload(req, res, boundary);
     }
 
     if (req.method === 'OPTIONS') {
@@ -278,6 +328,17 @@ const server = http.createServer((req, res) => {
     return fs.readFile(imgFile, (err, buf) => {
       if (err) return sendJson(res, 404, { code: 1, message: 'Image not found' });
       res.writeHead(200, { 'Content-Type': 'image/png' });
+      res.end(buf);
+    });
+  }
+  // 上传的图片
+  if (pathname.startsWith('/uploads/')) {
+    const imgFile = path.join(UPLOAD_DIR, path.basename(pathname));
+    return fs.readFile(imgFile, (err, buf) => {
+      if (err) return sendJson(res, 404, { code: 1, message: 'Image not found' });
+      const ext = path.extname(pathname).toLowerCase();
+      const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.gif' ? 'image/gif' : ext === '.webp' ? 'image/webp' : 'application/octet-stream';
+      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=31536000' });
       res.end(buf);
     });
   }
