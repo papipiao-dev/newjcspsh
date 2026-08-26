@@ -19,6 +19,9 @@
   .rich-content a { color: #0052d9; text-decoration: underline; }
   .rich-content pre { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; }
   .rich-content code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  .loading-spinner { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 0; color: #9ca3af; }
+  .spinner { width: 32px; height: 32px; border: 3px solid #e5e7eb; border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body class="bg-gray-50">
@@ -27,7 +30,10 @@
   <div class="max-w-4xl mx-auto px-4">
     <div class="bg-white rounded-xl shadow-sm p-6 md:p-8">
       <div id="detailContent" class="rich-content text-gray-700">
-        <p class="text-center py-12 text-gray-400">正在加载...</p>
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p style="margin-top:16px;color:#9ca3af;font-size:14px;">内容加载中...</p>
+        </div>
       </div>
     </div>
   </div>

@@ -18,6 +18,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 const mysql = require('mysql2/promise');
 
 const PORT = process.env.PORT || 3000;
@@ -57,6 +58,27 @@ function sendJson(res, status, obj) {
     'Access-Control-Allow-Headers': 'Content-Type'
   });
   res.end(body);
+}
+
+// 支持 gzip 压缩的 JSON 响应（适用于大数据接口）
+function sendGzipJson(req, res, status, obj) {
+  const body = JSON.stringify(obj);
+  const accept = req.headers['accept-encoding'] || '';
+  if (accept.includes('gzip') && body.length > 1024) {
+    zlib.gzip(body, (err, buf) => {
+      if (err) return sendJson(res, status, obj);
+      res.writeHead(status, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Encoding': 'gzip',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      res.end(buf);
+    });
+  } else {
+    sendJson(res, status, obj);
+  }
 }
 
 // ---------- 列表接口内存缓存 ----------
@@ -190,7 +212,7 @@ async function handleApi(req, res, pathname) {
       return res.end();
     }
 
-    // 查询单条服务详情
+    // 查询单条服务详情（使用 gzip 压缩，详情页 detail 字段可能很大）
     if (m && req.method === 'GET') {
       const id = Number(m[1]);
       if (!pool) return sendJson(res, 200, { code: 0, data: null });
@@ -198,7 +220,7 @@ async function handleApi(req, res, pathname) {
         'SELECT id, title, subtitle, `desc`, detail, icon, status, DATE_FORMAT(created_at,"%Y-%m-%d") as created_at FROM services WHERE id = ?',
         [id]
       );
-      return sendJson(res, 200, { code: 0, data: rows[0] || null });
+      return sendGzipJson(req, res, 200, { code: 0, data: rows[0] || null });
     }
 
     // 列表
