@@ -324,9 +324,9 @@ function renderTable(list) {
                 '<td class="py-4 px-6"><p class="font-body-sm text-body-sm text-on-surface">' + esc(s.title) + '</p></td>' +
                 '<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">' + esc(s.created_at) + '</td>' +
                 '<td class="py-4 px-6 text-right whitespace-nowrap">' +
-                '<span class="inline-block w-14 text-left ' + (s.status ? 'text-secondary' : 'text-on-surface-variant') + ' font-body-sm mr-2">' + (s.status ? '已启用' : '已停用') + '</span>' +
-                '<button class="text-primary hover:text-surface-tint font-body-sm transition-colors mr-3" onclick="window.location.href=\'' + (location.protocol === 'file:' ? 'add-service.html' : '/add-service') + '?id=' + s.id + '\'">编辑</button>' +
-                '<button class="text-error hover:text-error-container font-body-sm transition-colors" onclick="removeService(' + s.id + ')">删除</button>' +
+                '<span class="inline-block w-14 text-left ' + (s.status ? 'text-secondary' : 'text-on-surface-variant') + ' mr-2" style="font-size:14px">' + (s.status ? '已启用' : '已停用') + '</span>' +
+                '<button class="text-primary hover:text-surface-tint transition-colors mr-3" style="font-size:14px" onclick="window.location.href=\'' + (location.protocol === 'file:' ? 'add-service.html' : '/add-service') + '?id=' + s.id + '\'">编辑</button>' +
+                '<button class="text-error hover:text-error-container transition-colors" style="font-size:14px" onclick="removeService(' + s.id + ')">删除</button>' +
                 '</td></tr>';
         }).join('');
     }

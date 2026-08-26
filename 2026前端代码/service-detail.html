@@ -59,7 +59,14 @@
         var s = (res.data || []).find(function (x) { return x.id === id; });
         if (s) {
           document.getElementById('detailTitle').textContent = s.title || '';
-          document.getElementById('detailContent').innerHTML = s.detail || '<p>暂无详细介绍</p>';
+          var rawHtml = s.detail || '<p>暂无详细介绍</p>';
+          // 移除富文本中与标题相同的内容（如顶部的"人工专属服务"区域）
+          if (s.title) {
+            var titleEsc = s.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            rawHtml = rawHtml.replace(new RegExp('<h[1-6][^>]*>' + titleEsc + '<\\/h[1-6]>', 'gi'), '');
+            rawHtml = rawHtml.replace(new RegExp('<h[1-6][^>]*>\\s*' + titleEsc + '\\s*<\\/h[1-6]>', 'gi'), '');
+          }
+          document.getElementById('detailContent').innerHTML = rawHtml;
           document.title = (s.title || '服务详情') + ' - 闽商普惠';
           return;
         }
