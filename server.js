@@ -83,7 +83,8 @@ function readBody(req) {
 function serveHtml(res, file) {
   fs.readFile(file, (err, buf) => {
     if (err) return sendJson(res, 500, { code: 1, message: '页面文件不存在: ' + file });
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    const etag = '"' + buf.length + '-' + Date.now().toString(36) + '"';
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'ETag': etag });
     res.end(buf);
   });
 }
@@ -348,7 +349,7 @@ const server = http.createServer((req, res) => {
       if (err) return sendJson(res, 404, { code: 1, message: 'Asset not found' });
       const ext = path.extname(pathname).toLowerCase();
       const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'application/octet-stream';
-      res.writeHead(200, { 'Content-Type': mime });
+      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=604800' });
       res.end(buf);
     });
   }
@@ -357,7 +358,7 @@ const server = http.createServer((req, res) => {
     const imgFile = path.join(__dirname, '2026前端代码', 'qrcode.jpg');
     return fs.readFile(imgFile, (err, buf) => {
       if (err) return sendJson(res, 404, { code: 1, message: 'Image not found' });
-      res.writeHead(200, { 'Content-Type': 'image/jpeg' });
+      res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800' });
       res.end(buf);
     });
   }
@@ -365,7 +366,7 @@ const server = http.createServer((req, res) => {
     const imgFile = path.join(__dirname, '2026前端代码', pathname.slice(1));
     return fs.readFile(imgFile, (err, buf) => {
       if (err) return sendJson(res, 404, { code: 1, message: 'Image not found' });
-      res.writeHead(200, { 'Content-Type': 'image/png' });
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' });
       res.end(buf);
     });
   }
