@@ -86,27 +86,45 @@ function handleUpload(req, res, boundary) {
   req.on('end', () => {
     try {
       const buf = Buffer.concat(chunks);
-      const text = buf.toString('binary');
-      // Find the file content between boundary headers
-      const headerEnd = text.indexOf('\r\n\r\n');
-      if (headerEnd === -1) return sendJson(res, 400, { code: 1, message: '文件格式错误' });
-      const bodyWithBoundary = text.substring(headerEnd + 4);
-      // Remove trailing boundary
-      const endIdx = bodyWithBoundary.lastIndexOf(boundary);
-      const fileData = bodyWithBoundary.substring(0, endIdx > 0 ? endIdx - 2 : undefined);
-      // Extract filename and content-type from headers
-      const headerSection = text.substring(0, headerEnd);
-      const filenameMatch = headerSection.match(/filename="([^"]+)"/);
-      const typeMatch = headerSection.match(/Content-Type:\s*(.+)/);
+      // Parse multipart body
+      const boundaryBytes = Buffer.from('\r\n' + boundary, 'utf-8');
+      // Find the first boundary (skip preamble)
+      const firstIdx = buf.indexOf(boundaryBytes);
+      if (firstIdx === -1) return sendJson(res, 400, { code: 1, message: '文件格式错误' });
+      // Find end of content-disposition header
+      const contentStart = buf.indexOf('\r\n\r\n', firstIdx);
+      if (contentStart === -1) return sendJson(res, 400, { code: 1, message: '文件格式错误' });
+      // Extract headers section
+      const headerSection = buf.toString('utf8', firstIdx, contentStart);
+      const filenameMatch = headerSection.match(/filename="([^"]+)"/i);
+      const typeMatch = headerSection.match(/Content-Type:\s*(\S+)/i);
       const contentType = typeMatch ? typeMatch[1].trim() : 'image/png';
-
       const ext = path.extname(filenameMatch ? filenameMatch[1] : 'img.png') || '.png';
+
+      // Content starts after \r\n\r\n
+      const fileStart = contentStart + 4;
+      // Find the closing boundary
+      const endBoundary = Buffer.from('\r\n' + boundary, 'utf-8');
+      let fileEnd = buf.indexOf(endBoundary, fileStart);
+      if (fileEnd === -1) {
+        // Try without leading \r\n
+        const endBoundary2 = Buffer.from(boundary, 'utf-8');
+        fileEnd = buf.indexOf(endBoundary2, fileStart);
+        if (fileEnd !== -1) {
+          // Also strip trailing \r\n before boundary
+          if (buf[fileEnd - 2] === 0x0d && buf[fileEnd - 1] === 0x0a) {
+            fileEnd -= 2;
+          }
+        }
+      }
+      if (fileEnd === -1) fileEnd = buf.length;
+
+      const fileData = buf.slice(fileStart, fileEnd);
       const filename = crypto.randomBytes(8).toString('hex') + ext;
       const filepath = path.join(UPLOAD_DIR, filename);
-      fs.writeFileSync(filepath, fileData, 'binary');
+      fs.writeFileSync(filepath, fileData);
 
-      const size = fs.statSync(filepath).size;
-      if (size > 5 * 1024 * 1024) {
+      if (fileData.length > 5 * 1024 * 1024) {
         fs.unlinkSync(filepath);
         return sendJson(res, 400, { code: 1, message: '图片不能超过 5MB' });
       }
