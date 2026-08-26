@@ -358,7 +358,7 @@ if (location.protocol !== 'file:') {
       if (res.code !== 0) { alert(res.message || '保存失败'); resetBtn(); return; }
       alert(editId ? '更新成功！' : '新增成功！');
       window.location.href = '/admin';
-    }).catch(function () { alert('无法连接服务器，请确认后端已启动'); resetBtn(); });
+    }).catch(function (e) { alert(e.message || '无法连接服务器，请确认后端已启动'); resetBtn(); });
   };
 }
 </script>
