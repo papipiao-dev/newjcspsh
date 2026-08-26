@@ -112,6 +112,17 @@ async function handleApi(req, res, pathname) {
       return res.end();
     }
 
+    // 查询单条服务详情
+    if (m && req.method === 'GET') {
+      const id = Number(m[1]);
+      if (!pool) return sendJson(res, 200, { code: 0, data: null });
+      const [rows] = await pool.query(
+        'SELECT id, title, subtitle, `desc`, detail, icon, status, DATE_FORMAT(created_at,"%Y-%m-%d") as created_at FROM services WHERE id = ?',
+        [id]
+      );
+      return sendJson(res, 200, { code: 0, data: rows[0] || null });
+    }
+
     // 列表
     if (req.method === 'GET' && pathname === '/api/services') {
       if (!pool) return sendJson(res, 200, { code: 0, data: [] });

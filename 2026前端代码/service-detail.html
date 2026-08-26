@@ -38,42 +38,25 @@
   var API_BASE = location.protocol === 'file:' ? 'http://localhost:3000' : '';
   var params = new URLSearchParams(window.location.search);
   var id = parseInt(params.get('id'));
-
-  function esc(t) {
-    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
+  if (!id || isNaN(id)) {
+    document.getElementById('detailContent').innerHTML = '<p class="text-center py-12 text-gray-500">缺少服务ID</p>';
+    return;
   }
 
-  fetch(API_BASE + '/api/services')
+  fetch(API_BASE + '/api/services/' + id)
     .then(function (r) { return r.json(); })
     .then(function (res) {
-      if (res.code === 0) {
-        var s = (res.data || []).find(function (x) { return x.id === id; });
-        if (s) {
-          document.title = s.title || '服务详情';
-          var rawHtml = s.detail || '<p>暂无详细介绍</p>';
-          // 移除富文本中与标题相同的内容（如顶部的"人工专属服务"区域）
-          if (s.title) {
-            var titleEsc = s.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            rawHtml = rawHtml.replace(new RegExp('<h[1-6][^>]*>' + titleEsc + '<\\/h[1-6]>', 'gi'), '');
-            rawHtml = rawHtml.replace(new RegExp('<h[1-6][^>]*>\\s*' + titleEsc + '\\s*<\\/h[1-6]>', 'gi'), '');
-          }
-          document.getElementById('detailContent').innerHTML = rawHtml;
-          return;
-        }
+      if (res.code === 0 && res.data) {
+        var s = res.data;
+        document.title = s.title || '服务详情';
+        document.getElementById('detailContent').innerHTML = s.detail || '<p>暂无详细介绍</p>';
+      } else {
+        document.getElementById('detailContent').innerHTML = '<p class="text-center py-12 text-gray-500">未找到该服务</p>';
       }
-      document.getElementById('detailContent').innerHTML = '<p class="text-center py-12 text-gray-500">未找到该服务</p>';
     })
     .catch(function () {
       document.getElementById('detailContent').innerHTML = '<p class="text-center py-12 text-red-500">加载失败</p>';
     });
-
-  // HTTP 模式下：修复返回首页链接
-  if (location.protocol !== 'file:') {
-    var backLink = document.getElementById('backHome');
-    if (backLink) backLink.href = '/';
-  }
 })();
 </script>
 </body>
