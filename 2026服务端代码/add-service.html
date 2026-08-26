@@ -328,6 +328,10 @@ loadEditData();
 
 // 在 http 服务器模式下，把 code.html 链接自动修正为 /admin
 if (location.protocol !== 'file:') {
+  // 修复侧边栏 "PC服务管理" 链接
+  var navLinks = document.querySelectorAll('nav a[href="code.html"]');
+  navLinks.forEach(function(a) { a.href = '/admin'; });
+  
   var back = document.getElementById('backLink');
   var cancel = document.getElementById('cancelBtn');
   if (back) back.href = '/admin';
