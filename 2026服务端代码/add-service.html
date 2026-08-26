@@ -239,22 +239,25 @@ function initEditor() {
     image_advtab: true,
     paste_data_images: true,
     images_upload_handler: function (blobInfo, success, failure) {
-      var blob = blobInfo.blob();
+      var blob = blobInfo.blob() || blobInfo.blob;
+      if (!blob) { failure('图片数据为空，请重试'); return; }
       var fname = blobInfo.filename() || 'image.png';
       var formData = new FormData();
       formData.append('file', blob, fname);
       fetch(API_BASE + '/api/upload', { method: 'POST', body: formData })
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
+          var ct = r.headers.get('content-type') || '';
+          if (!ct.includes('application/json')) throw new Error('非JSON响应');
           return r.json();
         })
         .then(function (res) {
-          if (res.code === 0) success(res.data.url);
-          else failure('上传失败: ' + (res.message || '未知错误'));
+          if (res && res.code === 0) { success(res.data.url); return; }
+          failure('上传失败: ' + ((res && res.message) || '未知错误'));
         })
         .catch(function (e) {
           var msg = e.message || '无法连接服务器';
-          if (msg.includes('JSON') || msg.includes('undefined')) msg = '图片上传失败，请重试';
+          if (msg.includes('HTTP')) msg = '服务器返回错误(' + msg.replace('HTTP ', '') + ')，请检查内容是否过大';
           failure(msg);
         });
     }

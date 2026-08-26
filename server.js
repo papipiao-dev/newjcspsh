@@ -105,8 +105,7 @@ function readBody(req) {
 function serveHtml(res, file) {
   fs.readFile(file, (err, buf) => {
     if (err) return sendJson(res, 500, { code: 1, message: '页面文件不存在: ' + file });
-    const etag = '"' + buf.length + '-' + Date.now().toString(36) + '"';
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'ETag': etag });
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
     res.end(buf);
   });
 }
