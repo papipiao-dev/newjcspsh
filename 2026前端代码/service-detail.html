@@ -36,6 +36,7 @@
 <script>
 (function () {
   var API_BASE = location.protocol === 'file:' ? 'http://localhost:3000' : '';
+  var DETAIL_TTL = 5 * 60 * 1000; // 5分钟
   var params = new URLSearchParams(window.location.search);
   var id = parseInt(params.get('id'));
   if (!id || isNaN(id)) {
@@ -43,20 +44,48 @@
     return;
   }
 
-  fetch(API_BASE + '/api/services/' + id)
-    .then(function (r) { return r.json(); })
-    .then(function (res) {
-      if (res.code === 0 && res.data) {
-        var s = res.data;
+  var cacheKey = 'service_detail_' + id;
+  var raw = null;
+  try { raw = localStorage.getItem(cacheKey); } catch (e) {}
+  if (raw) {
+    try {
+      var c = JSON.parse(raw);
+      if (c.exp > Date.now() && c.data) {
+        var s = c.data;
         document.title = s.title || '服务详情';
         document.getElementById('detailContent').innerHTML = s.detail || '<p>暂无详细介绍</p>';
-      } else {
-        document.getElementById('detailContent').innerHTML = '<p class="text-center py-12 text-gray-500">未找到该服务</p>';
+        // 静默更新
+        refresh(id);
+        return;
       }
-    })
-    .catch(function () {
-      document.getElementById('detailContent').innerHTML = '<p class="text-center py-12 text-red-500">加载失败</p>';
-    });
+    } catch (e) {}
+  }
+  fetchDetail(id);
+
+  function refresh(id) {
+    fetch(API_BASE + '/api/services/' + id).then(function (r) { return r.json(); }).then(function (res) {
+      if (res.code === 0 && res.data) {
+        try { localStorage.setItem(cacheKey, JSON.stringify({ data: res.data, exp: Date.now() + DETAIL_TTL })); } catch (e) {}
+      }
+    }).catch(function () {});
+  }
+  function fetchDetail(id) {
+    fetch(API_BASE + '/api/services/' + id)
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.code === 0 && res.data) {
+          var s = res.data;
+          document.title = s.title || '服务详情';
+          document.getElementById('detailContent').innerHTML = s.detail || '<p>暂无详细介绍</p>';
+          try { localStorage.setItem(cacheKey, JSON.stringify({ data: s, exp: Date.now() + DETAIL_TTL })); } catch (e) {}
+        } else {
+          document.getElementById('detailContent').innerHTML = '<p class="text-center py-12 text-gray-500">未找到该服务</p>';
+        }
+      })
+      .catch(function () {
+        document.getElementById('detailContent').innerHTML = '<p class="text-center py-12 text-red-500">加载失败</p>';
+      });
+  }
 })();
 </script>
 </body>

@@ -88,6 +88,8 @@
 <script>
 (function () {
   var API_BASE = location.protocol === 'file:' ? 'http://localhost:3000' : '';
+  var CACHE_KEY = 'services_list';
+  var CACHE_TTL = 5 * 60 * 1000; // 5分钟
   function esc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -110,24 +112,55 @@
           '</div>' +
           '<div class="svc-title">' + esc(s.title) + '</div></div>';
       }
-      return '<a href="service-detail.html?id=' + s.id + '" class="svc-card ' + bgClass + '"' + bgStyle + '>' +
+      var detailLink = location.protocol === 'file:' ? 'service-detail.html?id=' : '/service-detail.html?id=';
+      return '<a href="' + detailLink + s.id + '" class="svc-card ' + bgClass + '"' + bgStyle + '>' +
         overlayHtml +
         contentInner +
         '</a>';
     }).join('');
   }
-  fetch(API_BASE + '/api/services').then(function (r) { return r.json(); }).then(function (res) {
-    if (res.code === 0) {
-      var list = (res.data || []).filter(function (s) { return s.status; });
-      if (!list.length) list = [
-        { icon: 'credit_card', title: '信用卡申请', subtitle: '快速办理，额度高', id: 1 },
-        { icon: 'payments', title: '在线支付', subtitle: '安全便捷，实时到账', id: 2 },
-        { icon: 'directions_car', title: '汽车贷款', subtitle: '无抵押，手续简便', id: 3 },
-        { icon: 'store', title: '企业贷款', subtitle: '助力企业，资金周转', id: 4 }
-      ];
-      render(list);
+  function loadServices() {
+    var raw = null;
+    try { raw = localStorage.getItem(CACHE_KEY); } catch (e) {}
+    if (raw) {
+      try {
+        var c = JSON.parse(raw);
+        if (c.exp > Date.now() && c.data && c.data.length) {
+          render(c.data);
+          refresh(); // 静默更新
+          return;
+        }
+      } catch (e) {}
     }
-  }).catch(function () {});
+    fetchFresh();
+  }
+  function refresh() {
+    fetch(API_BASE + '/api/services').then(function (r) { return r.json(); }).then(function (res) {
+      if (res.code === 0) {
+        var list = (res.data || []).filter(function (s) { return s.status; });
+        if (list.length) {
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data: list, exp: Date.now() + CACHE_TTL })); } catch (e) {}
+        }
+      }
+    }).catch(function () {});
+  }
+  function fetchFresh() {
+    fetch(API_BASE + '/api/services').then(function (r) { return r.json(); }).then(function (res) {
+      if (res.code === 0) {
+        var list = (res.data || []).filter(function (s) { return s.status; });
+        if (!list.length) list = [
+          { icon: 'credit_card', title: '信用卡申请', subtitle: '快速办理，额度高', id: 1 },
+          { icon: 'payments', title: '在线支付', subtitle: '安全便捷，实时到账', id: 2 },
+          { icon: 'directions_car', title: '汽车贷款', subtitle: '无抵押，手续简便', id: 3 },
+          { icon: 'store', title: '企业贷款', subtitle: '助力企业，资金周转', id: 4 }
+        ];
+        render(list);
+        if (list.length <= 4) return; // fallback 不缓存
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data: list, exp: Date.now() + CACHE_TTL })); } catch (e) {}
+      }
+    }).catch(function () {});
+  }
+  loadServices();
 })();
 </script>
 </body>
