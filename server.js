@@ -110,6 +110,36 @@ function serveHtml(res, file) {
   });
 }
 
+// 静态资源缓存头：1 天强缓存 + ETag/Last-Modified 协商缓存
+// 运营图会同名覆盖更新，1 天内走本地缓存，1 天后回源校验：文件变了返回新图，没变返回 304 续期
+const STATIC_CACHE = 'public, max-age=86400';
+function serveStatic(req, res, file, mime) {
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) return sendJson(res, 404, { code: 1, message: 'Not Found' });
+    const etag = '"' + st.size + '-' + Math.floor(st.mtimeMs).toString(16) + '"';
+    const lastModified = st.mtime.toUTCString();
+    if (req.headers['if-none-match'] === etag) {
+      res.writeHead(304, { 'ETag': etag, 'Cache-Control': STATIC_CACHE });
+      return res.end();
+    }
+    if (!req.headers['if-none-match'] && req.headers['if-modified-since'] &&
+        new Date(req.headers['if-modified-since']) >= st.mtime) {
+      res.writeHead(304, { 'ETag': etag, 'Cache-Control': STATIC_CACHE });
+      return res.end();
+    }
+    fs.readFile(file, (err2, buf) => {
+      if (err2) return sendJson(res, 404, { code: 1, message: 'Not Found' });
+      res.writeHead(200, {
+        'Content-Type': mime,
+        'Cache-Control': STATIC_CACHE,
+        'ETag': etag,
+        'Last-Modified': lastModified
+      });
+      res.end(buf);
+    });
+  });
+}
+
 // ---------- 图片上传处理 ----------
 function handleUpload(req, res, boundary) {
   const chunks = [];
@@ -366,41 +396,25 @@ const server = http.createServer((req, res) => {
   // 静态资源：前端 assets/*
   if (pathname.startsWith('/assets/')) {
     const assetFile = path.join(__dirname, '2026前端代码', pathname);
-    return fs.readFile(assetFile, (err, buf) => {
-      if (err) return sendJson(res, 404, { code: 1, message: 'Asset not found' });
-      const ext = path.extname(pathname).toLowerCase();
-      const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'application/octet-stream';
-      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=31536000, immutable' });
-      res.end(buf);
-    });
+    const ext = path.extname(pathname).toLowerCase();
+    const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'application/octet-stream';
+    return serveStatic(req, res, assetFile, mime);
   }
   // 静态资源：前端图片
   if (pathname.startsWith('/qrcode.jpg')) {
     const imgFile = path.join(__dirname, '2026前端代码', 'qrcode.jpg');
-    return fs.readFile(imgFile, (err, buf) => {
-      if (err) return sendJson(res, 404, { code: 1, message: 'Image not found' });
-      res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=31536000, immutable' });
-      res.end(buf);
-    });
+    return serveStatic(req, res, imgFile, 'image/jpeg');
   }
   if (/^\/step[1-4]\.png$/.test(pathname)) {
     const imgFile = path.join(__dirname, '2026前端代码', pathname.slice(1));
-    return fs.readFile(imgFile, (err, buf) => {
-      if (err) return sendJson(res, 404, { code: 1, message: 'Image not found' });
-      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable' });
-      res.end(buf);
-    });
+    return serveStatic(req, res, imgFile, 'image/png');
   }
   // 上传的图片
   if (pathname.startsWith('/uploads/')) {
     const imgFile = path.join(UPLOAD_DIR, path.basename(pathname));
-    return fs.readFile(imgFile, (err, buf) => {
-      if (err) return sendJson(res, 404, { code: 1, message: 'Image not found' });
-      const ext = path.extname(pathname).toLowerCase();
-      const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.gif' ? 'image/gif' : ext === '.webp' ? 'image/webp' : 'application/octet-stream';
-      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=31536000' });
-      res.end(buf);
-    });
+    const ext = path.extname(pathname).toLowerCase();
+    const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.gif' ? 'image/gif' : ext === '.webp' ? 'image/webp' : 'application/octet-stream';
+    return serveStatic(req, res, imgFile, mime);
   }
 
   sendJson(res, 404, { code: 1, message: 'Not Found' });
